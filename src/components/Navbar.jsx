@@ -61,11 +61,10 @@ export default function Navbar({ onOpenCommand, onNavigate, onOpenRecruiterModal
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`py-1 transition-colors whitespace-nowrap relative ${
-                  isActive
-                    ? 'text-blue-600 dark:text-blue-400 font-semibold'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-white'
-                }`}
+                className={`py-1 transition-colors whitespace-nowrap relative ${isActive
+                  ? 'text-blue-600 dark:text-blue-400 font-semibold'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-white'
+                  }`}
               >
                 {item.label}
               </button>
@@ -111,11 +110,10 @@ export default function Navbar({ onOpenCommand, onNavigate, onOpenRecruiterModal
             <button
               type="button"
               onClick={toggleEditing}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono transition-colors ${
-                isEditing
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
-              }`}
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono transition-colors ${isEditing
+                ? 'bg-blue-600 text-white'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+                }`}
               title="Toggle Edit Mode"
             >
               <Pencil size={12} />
@@ -176,11 +174,10 @@ export default function Navbar({ onOpenCommand, onNavigate, onOpenRecruiterModal
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`px-3 py-1.5 rounded-lg transition-colors ${
-                  activeSection === item.id
-                    ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-semibold'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
-                }`}
+                className={`px-3 py-1.5 rounded-lg transition-colors ${activeSection === item.id
+                  ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-semibold'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+                  }`}
               >
                 {item.label}
               </button>

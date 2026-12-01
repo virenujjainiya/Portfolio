@@ -19,11 +19,17 @@
     color: #ffffff;
   }
 
-  code, kbd, samp, pre {
+  code,
+  kbd,
+  samp,
+  pre {
     font-family: 'JetBrains Mono', monospace;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: 'Plus Jakarta Sans', sans-serif;
     letter-spacing: -0.025em;
   }
@@ -41,6 +47,7 @@
     transform: translate(-50%, -50%) scale(0.45);
     opacity: 0.65;
   }
+
   100% {
     transform: translate(-50%, -50%) scale(1.9);
     opacity: 0;
@@ -206,7 +213,10 @@ html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
 
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -218,6 +228,7 @@ html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
    Executive 1-Click Print & PDF Optimization
    ========================================================================== */
 @media print {
+
   .no-print,
   header,
   footer,
