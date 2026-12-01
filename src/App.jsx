@@ -1,19 +1,19 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { PortfolioProvider, usePortfolio } from './context/PortfolioContext';
 import { useSecretSequence } from './hooks/useSecretSequence';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProjectsBento from './components/ProjectsBento';
-import EngineeringLabs from './components/EngineeringLabs';
-import RemoteReadinessBento from './components/RemoteReadinessBento';
-import SkillsBento from './components/SkillsBento';
 import ExperienceBento from './components/ExperienceBento';
+import EngineeringLabs from './components/EngineeringLabs';
+import SkillsBento from './components/SkillsBento';
 import ContactBento from './components/ContactBento';
 import Footer from './components/Footer';
 import CommandMenu from './components/CommandMenu';
 import AdminToolbar from './components/AdminToolbar';
 import AuthModal from './components/AuthModal';
 import RecruiterModal from './components/RecruiterModal';
+import ProjectCaseStudyModal from './components/ProjectCaseStudyModal';
 import Spotlight from './components/Spotlight';
 import CustomCursor from './components/CustomCursor';
 
@@ -22,15 +22,15 @@ function PortfolioContent() {
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isRecruiterOpen, setIsRecruiterOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [activeSection, setActiveSection] = useState('projects');
 
   const projectsRef = useRef(null);
   const labsRef = useRef(null);
-  const remoteRef = useRef(null);
   const experienceRef = useRef(null);
   const skillsRef = useRef(null);
   const contactRef = useRef(null);
 
-  // Hidden Secret Sequence Trigger: "v edit" or "vspace edit"
   useSecretSequence(['v edit', 'vspace edit'], () => {
     if (!isAdmin) {
       setIsAuthOpen(true);
@@ -39,11 +39,46 @@ function PortfolioContent() {
     }
   });
 
+  useEffect(() => {
+    const sections = [
+      { id: 'projects', ref: projectsRef },
+      { id: 'experience', ref: experienceRef },
+      { id: 'engineering-labs', ref: labsRef },
+      { id: 'skills', ref: skillsRef },
+      { id: 'contact', ref: contactRef }
+    ];
+
+    const handleScroll = () => {
+      const anchorY = window.innerHeight * 0.3;
+      let currentActive = sections[0].id;
+
+      for (const s of sections) {
+        const el = s.ref.current;
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+          currentActive = s.id;
+        }
+      }
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        currentActive = 'contact';
+      }
+
+      setActiveSection(currentActive);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const handleNavigate = (sectionId) => {
+    setActiveSection(sectionId === 'remote-readiness' ? 'contact' : sectionId);
     const map = {
       projects: projectsRef,
       'engineering-labs': labsRef,
-      'remote-readiness': remoteRef,
+      'remote-readiness': contactRef,
       experience: experienceRef,
       skills: skillsRef,
       contact: contactRef
@@ -55,93 +90,82 @@ function PortfolioContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f0f2f5] dark:bg-[#090a0f] text-[#09090b] dark:text-[#f4f4f5] font-sans antialiased bg-grid-pattern relative transition-colors duration-300">
-      {/* Ambient Mouse Spotlight Follower (Teal Ambient Glow) */}
+    <div className="min-h-screen bg-[#f5f7fb] dark:bg-[#060812] text-[#0a0f1f] dark:text-[#f8fafc] font-sans antialiased bg-grid-pattern relative transition-colors duration-300">
+      <div className="film-grain-overlay no-print" aria-hidden="true" />
       <Spotlight />
-
-      {/* Dynamic Fluid Interactive Cursor with Teal Hover Morphing */}
       <CustomCursor />
 
-      {/* Editing Mode Banner (only visible when actively editing) */}
       {isEditing && (
-        <div className="bg-teal-600 text-white text-xs font-mono py-1 px-4 text-center sticky top-0 z-50 flex items-center justify-center gap-2 shadow-sm font-semibold">
+        <div className="bg-blue-600 text-white text-xs font-mono py-1 px-4 text-center sticky top-0 z-50 flex items-center justify-center gap-2 shadow-sm font-semibold">
           <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
           <span>IN-PLACE EDITING ACTIVE: Click any text with a dashed border to edit. Changes save to your browser.</span>
         </div>
       )}
 
-      {/* Top Navbar with Theme Switcher & Recruiter Fast-Track */}
-      <Navbar 
+      <Navbar
         onOpenCommand={() => setIsCommandOpen(true)}
         onNavigate={handleNavigate}
         onOpenRecruiterModal={() => setIsRecruiterOpen(true)}
+        activeSection={activeSection}
       />
 
-      {/* Main Layout Container */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 space-y-16 sm:space-y-24 relative z-10 pb-24">
-        {/* 1. Split Hero Section with Live Telemetry Console */}
-        <Hero 
-          onNavigate={handleNavigate} 
+      <main className="max-w-5xl mx-auto px-5 sm:px-8 sm:border-x border-[#dce5f2]/80 dark:border-[#1a2442]/80 space-y-20 sm:space-y-28 relative z-10 pb-24">
+        <Hero
+          onNavigate={handleNavigate}
           onOpenRecruiterModal={() => setIsRecruiterOpen(true)}
+          onSelectProject={setSelectedProject}
         />
 
-        {/* 2. Featured Projects */}
         <section ref={projectsRef} className="scroll-mt-24">
-          <ProjectsBento />
+          <ProjectsBento onSelectProject={setSelectedProject} />
         </section>
 
-        {/* 3. Work Experience Timeline (Syncware & Everywatch CMS) */}
         <section ref={experienceRef} className="scroll-mt-24">
-          <ExperienceBento />
+          <ExperienceBento onSelectProject={setSelectedProject} />
         </section>
 
-        {/* 4. Live Interactive Engineering Labs (SQL, GraphQL, 10k Data Grid) */}
         <section ref={labsRef} className="scroll-mt-24">
           <EngineeringLabs />
         </section>
 
-        {/* 5. Remote Readiness & Global Collaboration Bento */}
-        <section ref={remoteRef} className="scroll-mt-24">
-          <RemoteReadinessBento />
-        </section>
-
-        {/* 6. Technical Competencies Matrix */}
         <section ref={skillsRef} className="scroll-mt-24">
           <SkillsBento />
         </section>
 
-        {/* 7. Contact & Credentials */}
         <section ref={contactRef} className="scroll-mt-24">
           <ContactBento />
         </section>
 
-        {/* 8. Footer */}
         <Footer onNavigate={handleNavigate} />
       </main>
 
-      {/* Raycast / Linear style Command Menu (Cmd + K) */}
-      <CommandMenu 
+      <CommandMenu
         isOpen={isCommandOpen}
         onClose={() => setIsCommandOpen(false)}
+        onToggle={() => setIsCommandOpen((prev) => !prev)}
         onNavigate={handleNavigate}
         onOpenRecruiterModal={() => setIsRecruiterOpen(true)}
         toggleTheme={toggleTheme}
         projects={data.projects}
+        onSelectProject={setSelectedProject}
       />
 
-      {/* Recruiter Fast-Track Modal (30s snapshot & 1-click ATS copy) */}
       <RecruiterModal
         isOpen={isRecruiterOpen}
         onClose={() => setIsRecruiterOpen(false)}
+        onSelectProject={setSelectedProject}
       />
 
-      {/* Admin Authentication Modal (triggered only via secret sequence 'v edit') */}
+      <ProjectCaseStudyModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+
       <AuthModal
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
       />
 
-      {/* Floating Admin Toolbar (rendered ONLY when logged in) */}
       <AdminToolbar />
     </div>
   );

@@ -1,88 +1,140 @@
 import React, { useEffect, useRef } from 'react';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export default function CustomCursor() {
-  const dotRef = useRef(null);
-  const ringRef = useRef(null);
+  const haloRef = useRef(null);
+  const orbRef = useRef(null);
+  const pulseLayerRef = useRef(null);
+  const { theme } = usePortfolio();
 
   useEffect(() => {
-    // Only run on fine pointer devices (mouse/trackpad), not touchscreens
-    if (!window.matchMedia('(pointer: fine)').matches) {
-      return;
+    if (
+      typeof window === 'undefined' ||
+      !window.matchMedia('(pointer: fine)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined;
     }
 
-    const dot = dotRef.current;
-    const ring = ringRef.current;
-    if (!dot || !ring) return;
+    const halo = haloRef.current;
+    const orb = orbRef.current;
+    const pulseLayer = pulseLayerRef.current;
+    if (!halo || !orb || !pulseLayer) return undefined;
 
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
-    let isHovering = false;
-    let isClicking = false;
+    const palette =
+      theme === 'dark'
+        ? {
+            borderIdle: 'rgba(96, 165, 250, 0.36)',
+            borderActive: 'rgba(96, 165, 250, 0.72)',
+            bgIdle: 'rgba(59, 130, 246, 0.03)',
+            bgActive: 'rgba(59, 130, 246, 0.1)'
+          }
+        : {
+            borderIdle: 'rgba(37, 99, 235, 0.32)',
+            borderActive: 'rgba(37, 99, 235, 0.65)',
+            bgIdle: 'rgba(37, 99, 235, 0.02)',
+            bgActive: 'rgba(37, 99, 235, 0.08)'
+          };
+
+    halo.style.borderColor = palette.borderIdle;
+    halo.style.backgroundColor = palette.bgIdle;
+
+    let mouseX = -200;
+    let mouseY = -200;
+    let haloX = -200;
+    let haloY = -200;
+    let orbX = -200;
+    let orbY = -200;
+
+    let targetScale = 1;
+    let currentScale = 1;
+    let targetOrbScale = 1;
+    let currentOrbScale = 1;
+    let isPressed = false;
     let isVisible = false;
+    let isInteractive = false;
     let animId;
 
+    const applyInteractiveStyles = (active) => {
+      halo.style.backgroundColor = active ? palette.bgActive : palette.bgIdle;
+      halo.style.borderColor = active ? palette.borderActive : palette.borderIdle;
+    };
+
     const onMouseMove = (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
+      let nextX = e.clientX;
+      let nextY = e.clientY;
+      let nextInteractive = false;
+
+      try {
+        const interactive = e.target?.closest?.(
+          'button, a, [role="button"], .cursor-pointer'
+        );
+
+        if (interactive) {
+          nextInteractive = true;
+          const rect = interactive.getBoundingClientRect();
+          if (rect.width < 260 && rect.height < 90) {
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            nextX = e.clientX + (cx - e.clientX) * 0.16;
+            nextY = e.clientY + (cy - e.clientY) * 0.16;
+          }
+          targetScale = 1.44;
+          targetOrbScale = 0.55;
+        } else {
+          const isTextInput = e.target?.closest?.('input, textarea, select');
+          targetScale = isTextInput ? 0.65 : 1;
+          targetOrbScale = isTextInput ? 0.7 : 1;
+        }
+      } catch {
+        targetScale = 1;
+        targetOrbScale = 1;
+      }
+
+      if (nextInteractive !== isInteractive) {
+        isInteractive = nextInteractive;
+        applyInteractiveStyles(isInteractive);
+      }
+
+      mouseX = nextX;
+      mouseY = nextY;
 
       if (!isVisible) {
         isVisible = true;
-        dot.style.opacity = '1';
-        ring.style.opacity = '1';
-        ringX = mouseX;
-        ringY = mouseY;
-      }
-
-      // Direct GPU transform on inner dot — zero latency, zero React re-renders
-      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-
-      // Safe valid CSS selector check
-      try {
-        const target = e.target;
-        const isInteractive = target && (
-          target.closest('button, a, input, textarea, [role="button"], .cursor-pointer') ||
-          target.tagName === 'BUTTON' ||
-          target.tagName === 'A'
-        );
-
-        if (isInteractive) {
-          if (!isHovering) {
-            isHovering = true;
-            ring.classList.add('cursor-hover');
-          }
-        } else {
-          if (isHovering) {
-            isHovering = false;
-            ring.classList.remove('cursor-hover');
-          }
-        }
-      } catch (err) {
-        // Guard
+        haloX = mouseX;
+        haloY = mouseY;
+        orbX = mouseX;
+        orbY = mouseY;
+        halo.style.opacity = '1';
+        orb.style.opacity = '1';
       }
     };
 
-    const onMouseDown = () => {
-      isClicking = true;
-      ring.classList.add('cursor-click');
+    const onMouseDown = (e) => {
+      isPressed = true;
+      const pulse = document.createElement('span');
+      pulse.className =
+        'cursor-pulse-ring fixed top-0 left-0 rounded-full border border-blue-600/55 dark:border-blue-400/65 pointer-events-none will-change-transform';
+      pulse.style.left = `${e.clientX}px`;
+      pulse.style.top = `${e.clientY}px`;
+      pulseLayer.appendChild(pulse);
+      window.setTimeout(() => pulse.remove(), 440);
     };
 
     const onMouseUp = () => {
-      isClicking = false;
-      ring.classList.remove('cursor-click');
+      isPressed = false;
     };
 
     const onMouseLeave = () => {
       isVisible = false;
-      dot.style.opacity = '0';
-      ring.style.opacity = '0';
+      halo.style.opacity = '0';
+      orb.style.opacity = '0';
     };
 
     const onMouseEnter = () => {
       isVisible = true;
-      dot.style.opacity = '1';
-      ring.style.opacity = '1';
+      halo.style.opacity = '1';
+      orb.style.opacity = '1';
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
@@ -91,12 +143,23 @@ export default function CustomCursor() {
     document.addEventListener('mouseleave', onMouseLeave);
     document.addEventListener('mouseenter', onMouseEnter);
 
-    // High-performance 120 FPS GPU RAF Loop
     const loop = () => {
-      ringX += (mouseX - ringX) * 0.3;
-      ringY += (mouseY - ringY) * 0.3;
+      if (isVisible) {
+        haloX += (mouseX - haloX) * 0.14;
+        haloY += (mouseY - haloY) * 0.14;
+        orbX += (mouseX - orbX) * 0.28;
+        orbY += (mouseY - orbY) * 0.28;
 
-      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+        const finalTargetScale = isPressed ? targetScale * 0.78 : targetScale;
+        currentScale += (finalTargetScale - currentScale) * 0.16;
+
+        const finalOrbScale = isPressed ? targetOrbScale * 1.35 : targetOrbScale;
+        currentOrbScale += (finalOrbScale - currentOrbScale) * 0.2;
+
+        halo.style.transform = `translate3d(${haloX.toFixed(2)}px, ${haloY.toFixed(2)}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
+        orb.style.transform = `translate3d(${orbX.toFixed(2)}px, ${orbY.toFixed(2)}px, 0) translate(-50%, -50%) scale(${currentOrbScale.toFixed(3)})`;
+      }
+
       animId = requestAnimationFrame(loop);
     };
 
@@ -110,20 +173,20 @@ export default function CustomCursor() {
       document.removeEventListener('mouseenter', onMouseEnter);
       if (animId) cancelAnimationFrame(animId);
     };
-  }, []);
+  }, [theme]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden no-print">
-      {/* Outer Ring: GPU-accelerated directly via translate3d, Teal styling */}
+    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden no-print" aria-hidden="true">
+      <div ref={pulseLayerRef} />
+
       <div
-        ref={ringRef}
-        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-teal-500/60 bg-teal-500/5 opacity-0 transition-[width,height,background-color,border-color] duration-150 ease-out will-change-transform"
+        ref={haloRef}
+        className="fixed top-0 left-0 w-8 h-8 rounded-full border transition-[background-color,border-color,opacity] duration-200 opacity-0 will-change-transform"
       />
 
-      {/* Inner Dot: Zero latency instant tracker in primary Teal */}
       <div
-        ref={dotRef}
-        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-teal-600 opacity-0 will-change-transform"
+        ref={orbRef}
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-blue-600/80 dark:bg-blue-400/85 opacity-0 transition-opacity duration-200 will-change-transform"
       />
     </div>
   );

@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
-import { Layers, Server, Database, Shield, Wrench, Plus, X } from 'lucide-react';
+import { Layers, Server, Database, Shield, Wrench, Cpu, Plus, X } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 const CATEGORY_META = {
-  frontend: { label: 'Frontend', icon: Layers },
-  backend: { label: 'Backend', icon: Server },
-  architecture: { label: 'Architecture & DB', icon: Database },
-  integration: { label: 'Integration & Auth', icon: Shield },
-  tools: { label: 'AI & Tools', icon: Wrench },
+  frontend: { label: 'Core Frontend', icon: Layers },
+  stateAndUi: { label: 'UI Systems & State', icon: Cpu },
+  performanceAndArch: { label: 'Performance & Architecture', icon: Database },
+  backendAndData: { label: 'Backend, APIs & DB', icon: Server },
+  integrationsAndAuth: { label: 'Auth, Mobile & Integrations', icon: Shield },
+  deliveryAndAi: { label: 'Delivery & AI Tooling', icon: Wrench }
 };
 
 export default function SkillsBento() {
@@ -27,25 +28,28 @@ export default function SkillsBento() {
   };
 
   return (
-    <div className="bento-card rounded-2xl p-6 sm:p-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-zinc-800">
+    <div className="space-y-8">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-2 border-b border-slate-200/70 dark:border-slate-800/70">
         <div>
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
-            Skills & Technical Competencies
+          <span className="text-xs font-mono text-blue-600 dark:text-blue-400 font-medium block mb-1">
+            04 / Technical Stack
+          </span>
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0a0f1f] dark:text-white">
+            Core Skills
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 font-medium mt-0.5">
-            Core technologies across full-stack production systems.
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Tools and frameworks used in production across frontend, backend, and mobile.
           </p>
         </div>
 
-        {/* Filter buttons */}
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-3 text-xs font-mono pb-1">
           <button
+            type="button"
             onClick={() => setActiveCat('all')}
-            className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all ${
+            className={`pb-1 transition-colors border-b-2 ${
               activeCat === 'all'
-                ? 'bg-zinc-950 dark:bg-teal-600 text-white shadow-sm'
-                : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/80 border border-zinc-200 dark:border-zinc-700'
+                ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 font-bold'
+                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-white'
             }`}
           >
             All
@@ -53,11 +57,12 @@ export default function SkillsBento() {
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => setActiveCat(cat)}
-              className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all capitalize ${
+              className={`pb-1 transition-colors border-b-2 whitespace-nowrap ${
                 activeCat === cat
-                  ? 'bg-zinc-950 dark:bg-teal-600 text-white shadow-sm'
-                  : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/80 border border-zinc-200 dark:border-zinc-700'
+                  ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 font-bold'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-white'
               }`}
             >
               {CATEGORY_META[cat]?.label || cat}
@@ -66,32 +71,35 @@ export default function SkillsBento() {
         </div>
       </div>
 
-      {/* Grid of skills */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {Object.entries(skills).map(([category, items]) => {
           if (activeCat !== 'all' && activeCat !== category) return null;
           const meta = CATEGORY_META[category] || { label: category, icon: Layers };
           const Icon = meta.icon;
 
           return (
-            <div 
-              key={category} 
-              className="p-4 rounded-xl bg-zinc-50/80 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-sm transition-all duration-200 space-y-3"
+            <div
+              key={category}
+              className="surface-static rounded-xl p-4 space-y-3"
             >
-              <div className="flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                <Icon size={16} className="text-teal-600 dark:text-teal-400" />
-                <span>{meta.label}</span>
+              <div className="flex items-center justify-between pb-2 border-b border-slate-200/75 dark:border-[#1e2947]">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#0a0f1f] dark:text-slate-100">
+                  <Icon size={14} className="text-blue-600 dark:text-blue-400" />
+                  <span>{meta.label}</span>
+                </div>
+                <span className="text-[11px] font-mono text-slate-400">{items.length}</span>
               </div>
 
               <div className="flex flex-wrap gap-1.5">
                 {items.map((skill, idx) => (
                   <span
                     key={skill + idx}
-                    className="group/skill relative px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200/90 dark:border-zinc-700 hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50/40 dark:hover:bg-teal-950/40 hover:-translate-y-0.5 shadow-2xs transition-all flex items-center gap-1.5 cursor-default"
+                    className="px-2 py-0.5 rounded border border-slate-200/75 dark:border-[#1e2947] bg-slate-50/70 dark:bg-slate-900/50 text-[11px] font-mono text-slate-600 dark:text-slate-300 flex items-center gap-1"
                   >
                     <span>{skill}</span>
                     {isEditing && (
                       <button
+                        type="button"
                         onClick={() => removeSkill(category, idx)}
                         className="text-red-500 hover:text-red-700 ml-0.5"
                         title="Remove skill"
@@ -104,8 +112,11 @@ export default function SkillsBento() {
               </div>
 
               {isEditing && (
-                <div className="flex items-center gap-1.5 pt-2">
+                <div className="flex items-center gap-1.5 pt-1">
                   <input
+                    id={`new-skill-${category}`}
+                    name={`newSkill-${category}`}
+                    aria-label={`Add skill to ${meta.label}`}
                     type="text"
                     value={newSkillInput[category] || ''}
                     onChange={(e) =>
@@ -113,11 +124,12 @@ export default function SkillsBento() {
                     }
                     onKeyDown={(e) => e.key === 'Enter' && handleAddSkill(category)}
                     placeholder="Add new skill..."
-                    className="flex-1 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-2 py-1 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600"
+                    className="flex-1 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2 py-1 text-xs text-[#0a0f1f] dark:text-slate-100 focus:outline-none focus:border-blue-600"
                   />
                   <button
+                    type="button"
                     onClick={() => handleAddSkill(category)}
-                    className="p-1 rounded bg-teal-600 hover:bg-teal-700 text-white text-xs"
+                    className="p-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-xs"
                   >
                     <Plus size={14} />
                   </button>

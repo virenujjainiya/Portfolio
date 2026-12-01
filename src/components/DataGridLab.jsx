@@ -1,20 +1,17 @@
-import React, { useState, useMemo, useRef } from 'react';
-import { Table, Search, ArrowUpDown, Cpu, Zap, Filter, CheckCircle2 } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { Table, Search, ArrowUpDown, Cpu, CheckCircle2, Play, Pause } from 'lucide-react';
 
-// Generates 10,000 mock high-density transactions
 function generateRows(count = 10000) {
   const statuses = ['PROCESSED', 'SETTLED', 'SYNCED', 'QUEUED'];
-  const platforms = ['Shopify', 'QuickBooks', 'Faire', 'Amazon'];
+  const platforms = ['Shopify GraphQL', 'WooCommerce', 'Amazon', 'EDI / SOAP'];
   const rows = [];
   for (let i = 1; i <= count; i++) {
     rows.push({
-      id: `TXN-${100000 + i}`,
+      id: `ORD-${100000 + i}`,
       source: platforms[i % platforms.length],
       status: statuses[i % statuses.length],
       amount: `$${((i * 17.35) % 850 + 12.5).toFixed(2)}`,
-      latency: `${((i * 7) % 18 + 2)}ms`,
-      records: 10 + (i % 50),
-      timestamp: `2026-08-${String((i % 28) + 1).padStart(2, '0')} 14:${String(i % 60).padStart(2, '0')}`
+      syncRunning: i % 2 === 0
     });
   }
   return rows;
@@ -28,8 +25,8 @@ export default function DataGridLab() {
   const [sortField, setSortField] = useState('id');
   const [sortAsc, setSortAsc] = useState(true);
   const [scrollTop, setScrollTop] = useState(0);
+  const [syncOverrides, setSyncOverrides] = useState({});
 
-  // High performance memoized filtering across 10,000 rows
   const filteredData = useMemo(() => {
     const q = search.toLowerCase();
     return ALL_DATA.filter((row) => {
@@ -43,7 +40,6 @@ export default function DataGridLab() {
     });
   }, [search, selectedStatus]);
 
-  // High performance sorting
   const sortedData = useMemo(() => {
     return [...filteredData].sort((a, b) => {
       let valA = a[sortField];
@@ -67,9 +63,13 @@ export default function DataGridLab() {
     }
   };
 
-  // Virtualization calculations
-  const ROW_HEIGHT = 40;
-  const VIEWPORT_HEIGHT = 280;
+  const toggleRowSync = (row) => {
+    const current = syncOverrides[row.id] ?? row.syncRunning;
+    setSyncOverrides((prev) => ({ ...prev, [row.id]: !current }));
+  };
+
+  const ROW_HEIGHT = 42;
+  const VIEWPORT_HEIGHT = 270;
   const totalCount = sortedData.length;
   const startIndex = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - 3);
   const endIndex = Math.min(totalCount, Math.floor((scrollTop + VIEWPORT_HEIGHT) / ROW_HEIGHT) + 3);
@@ -78,61 +78,57 @@ export default function DataGridLab() {
 
   return (
     <div className="bento-card rounded-2xl p-5 sm:p-6 flex flex-col space-y-4">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e2e8f4] dark:border-[#1e2947]">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
+          <div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/25">
             <Table size={18} />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
-                Interactive 10,000+ Row Virtualized Grid
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-bold text-sm sm:text-base text-[#0a0f1f] dark:text-slate-100">
+                10,000-Row Virtualized Grid & Multi-Row Sync Hook
               </h3>
-              <span className="text-[10px] font-mono text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full font-bold">
-                60 FPS Virtualized
+              <span className="text-[10px] font-mono text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 px-2 py-0.5 rounded-full font-bold">
+                6k → 2k LOC Modular Pattern
               </span>
             </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Live demonstration of client-side performance memoization & sub-millisecond filtering.
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Separating filters, search, virtualized grid & per-row Play/Pause background sync concurrency.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 text-xs font-mono text-zinc-500 dark:text-zinc-400">
-          <span className="flex items-center gap-1.5">
-            <Cpu size={14} className="text-teal-600 dark:text-teal-400" />
-            <span>Dataset: 10,000 Records</span>
-          </span>
-          <span className="text-zinc-300 dark:text-zinc-700">•</span>
-          <span className="text-teal-600 dark:text-teal-400 font-semibold">Render Latency: &lt; 1ms</span>
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+          <Cpu size={14} className="text-blue-600 dark:text-blue-400" />
+          <span>10,000 Records • Memoized Windowing</span>
         </div>
       </div>
 
-      {/* Interactive Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-        {/* Search */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="relative flex-1 min-w-[200px]">
-          <Search size={14} className="absolute left-3 top-2.5 text-zinc-400 dark:text-zinc-500" />
+          <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
           <input
+            id="datagrid-search"
+            name="datagridSearch"
+            aria-label="Search 10,000 orders"
             type="text"
-            placeholder="Search 10,000 transactions instantly..."
+            placeholder="Search 10,000 orders (e.g., Shopify, ORD-100025)..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-200 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-teal-500 transition-colors font-mono"
+            className="w-full bg-slate-50 dark:bg-slate-900/80 border border-[#e2e8f4] dark:border-[#1e2947] rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#0a0f1f] dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-blue-500 font-mono"
           />
         </div>
 
-        {/* Status Filter */}
         <div className="flex items-center gap-1.5 text-xs font-mono">
           {['ALL', 'PROCESSED', 'SETTLED', 'SYNCED'].map((st) => (
             <button
               key={st}
+              type="button"
               onClick={() => setSelectedStatus(st)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
                 selectedStatus === st
-                  ? 'bg-teal-600 text-white shadow-xs'
-                  : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 border border-zinc-200 dark:border-zinc-700'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-slate-200 border border-slate-200 dark:border-slate-700'
               }`}
             >
               {st}
@@ -141,80 +137,90 @@ export default function DataGridLab() {
         </div>
       </div>
 
-      {/* Virtualized Table Container */}
-      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#090b10] overflow-hidden shadow-xs">
-        {/* Table Header */}
-        <div className="grid grid-cols-12 px-4 py-2.5 bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-zinc-600 dark:text-zinc-400 select-none">
+      <div className="rounded-xl border border-[#e2e8f4] dark:border-[#1e2947] bg-white dark:bg-[#060812] overflow-hidden shadow-xs">
+        <div className="grid grid-cols-12 px-4 py-2.5 bg-slate-50 dark:bg-slate-900/80 border-b border-[#e2e8f4] dark:border-[#1e2947] text-[11px] font-mono text-slate-600 dark:text-slate-400 select-none">
           <div
             onClick={() => handleSort('id')}
-            className="col-span-3 flex items-center gap-1 cursor-pointer hover:text-teal-600 dark:hover:text-white transition-colors"
+            className="col-span-3 flex items-center gap-1 cursor-pointer hover:text-blue-600 dark:hover:text-blue-300"
           >
-            <span>TXN ID</span>
+            <span>ORDER ID</span>
             <ArrowUpDown size={11} />
           </div>
           <div
             onClick={() => handleSort('source')}
-            className="col-span-3 flex items-center gap-1 cursor-pointer hover:text-teal-600 dark:hover:text-white transition-colors"
+            className="col-span-3 flex items-center gap-1 cursor-pointer hover:text-blue-600 dark:hover:text-blue-300"
           >
-            <span>INTEGRATION</span>
+            <span>CHANNEL</span>
             <ArrowUpDown size={11} />
           </div>
           <div className="col-span-2">STATUS</div>
           <div
             onClick={() => handleSort('amount')}
-            className="col-span-2 text-right flex items-center justify-end gap-1 cursor-pointer hover:text-teal-600 dark:hover:text-white transition-colors"
+            className="col-span-2 text-right flex items-center justify-end gap-1 cursor-pointer hover:text-blue-600 dark:hover:text-blue-300"
           >
             <span>AMOUNT</span>
             <ArrowUpDown size={11} />
           </div>
-          <div className="col-span-2 text-right">LATENCY</div>
+          <div className="col-span-2 text-right">SYNC HOOK</div>
         </div>
 
-        {/* Virtual Scroll Viewport */}
         <div
           onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
           style={{ height: VIEWPORT_HEIGHT }}
           className="overflow-y-auto relative custom-scrollbar font-mono text-xs"
         >
-          {/* Scroll spacer holding the total 10,000-row height */}
           <div style={{ height: totalCount * ROW_HEIGHT, position: 'relative' }}>
-            {/* Slice of currently visible rendered rows */}
             <div style={{ transform: `translateY(${offsetY}px)`, position: 'absolute', width: '100%' }}>
-              {visibleRows.map((row) => (
-                <div
-                  key={row.id}
-                  className="grid grid-cols-12 px-4 items-center border-b border-zinc-100 dark:border-zinc-800/60 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors text-zinc-700 dark:text-zinc-300"
-                  style={{ height: ROW_HEIGHT }}
-                >
-                  <div className="col-span-3 font-semibold text-teal-600 dark:text-teal-400">{row.id}</div>
-                  <div className="col-span-3 text-zinc-800 dark:text-zinc-300 font-medium">{row.source}</div>
-                  <div className="col-span-2">
-                    <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                        row.status === 'PROCESSED'
-                          ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300'
-                          : row.status === 'SETTLED'
-                          ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300'
-                          : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
-                      }`}
-                    >
-                      {row.status}
-                    </span>
+              {visibleRows.map((row) => {
+                const isRunning = syncOverrides[row.id] ?? row.syncRunning;
+                return (
+                  <div
+                    key={row.id}
+                    className="grid grid-cols-12 px-4 items-center border-b border-slate-100 dark:border-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors text-slate-700 dark:text-slate-300"
+                    style={{ height: ROW_HEIGHT }}
+                  >
+                    <div className="col-span-3 font-semibold text-blue-600 dark:text-blue-400 truncate pr-1">{row.id}</div>
+                    <div className="col-span-3 text-slate-800 dark:text-slate-300 font-medium truncate pr-1">{row.source}</div>
+                    <div className="col-span-2">
+                      <span
+                        className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          row.status === 'PROCESSED'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                            : row.status === 'SETTLED'
+                            ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                            : 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                        }`}
+                      >
+                        {row.status}
+                      </span>
+                    </div>
+                    <div className="col-span-2 text-right font-medium text-[#0a0f1f] dark:text-slate-100">{row.amount}</div>
+                    <div className="col-span-2 text-right">
+                      <button
+                        type="button"
+                        onClick={() => toggleRowSync(row)}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold border transition-all ${
+                          isRunning
+                            ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-500/30'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+                        }`}
+                      >
+                        {isRunning ? <Pause size={10} /> : <Play size={10} />}
+                        <span>{isRunning ? 'Syncing' : 'Paused'}</span>
+                      </button>
+                    </div>
                   </div>
-                  <div className="col-span-2 text-right font-medium text-zinc-900 dark:text-zinc-100">{row.amount}</div>
-                  <div className="col-span-2 text-right text-zinc-400 dark:text-zinc-500 text-[11px]">{row.latency}</div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Footer Benchmark Metrics */}
-      <div className="flex flex-wrap items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400 pt-1 gap-2">
-        <span>Matching records: <strong className="text-zinc-900 dark:text-zinc-200 font-semibold">{sortedData.length.toLocaleString()}</strong> of 10,000</span>
-        <span className="flex items-center gap-1.5 text-teal-600 dark:text-teal-400 font-medium">
-          <CheckCircle2 size={14} /> Memoized windowing active — Zero DOM lag
+      <div className="flex flex-wrap items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 pt-1 gap-2">
+        <span>Matching records: <strong className="text-[#0a0f1f] dark:text-slate-200">{sortedData.length.toLocaleString()}</strong> of 10,000</span>
+        <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-medium">
+          <CheckCircle2 size={14} /> Virtualized windowing + concurrency state isolation
         </span>
       </div>
     </div>

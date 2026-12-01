@@ -1,159 +1,231 @@
-import React, { useState, useEffect } from 'react';
-import { Search, X, ExternalLink, Mail, Check, Briefcase, Code, Sparkles } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  Search,
+  X,
+  ExternalLink,
+  Mail,
+  Check,
+  Briefcase,
+  Code,
+  Sparkles,
+  Sun,
+  Printer,
+  Zap
+} from 'lucide-react';
+import ProjectLogo from './ProjectLogo';
 
-export default function CommandMenu({ isOpen, onClose, onNavigate, onOpenRecruiterModal, toggleTheme }) {
+export default function CommandMenu({
+  isOpen,
+  onClose,
+  onToggle,
+  onNavigate,
+  onOpenRecruiterModal,
+  toggleTheme,
+  projects = [],
+  onSelectProject
+}) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  const actions = [
-    {
-      id: 'recruiter-packet',
-      title: 'Open Recruiter Fast-Track Packet',
-      subtitle: '30-second candidate snapshot & 1-click ATS copy',
-      icon: Sparkles,
+  const actions = useMemo(() => {
+    const projectActions = projects.map((proj) => ({
+      id: `proj-${proj.id}`,
+      title: `Inspect ${proj.name}`,
+      subtitle: `${proj.role} • ${proj.period}`,
+      projectId: proj.id,
       action: () => {
-        if (onOpenRecruiterModal) onOpenRecruiterModal();
+        if (onSelectProject) {
+          onSelectProject(proj);
+        } else {
+          onNavigate('projects');
+        }
         onClose();
       }
-    },
-    {
-      id: 'theme-toggle',
-      title: 'Toggle Color Theme (Dark / Light)',
-      subtitle: 'Switch between Obsidian Dark and Crisp Light modes',
-      icon: Sparkles,
-      action: () => {
-        if (toggleTheme) toggleTheme();
-        onClose();
-      }
-    },
-    {
-      id: 'copy-email',
-      title: 'Copy Email Address',
-      subtitle: 'ujjainiyaviren2019@gmail.com',
-      icon: Mail,
-      action: () => {
-        navigator.clipboard.writeText('ujjainiyaviren2019@gmail.com');
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      }
-    },
-    {
-      id: 'section-labs',
-      title: 'Jump to Engineering Labs',
-      subtitle: 'SQL benchmark, Shopify GraphQL pipeline & 10k grid',
-      icon: Code,
-      action: () => {
-        onNavigate('engineering-labs');
-        onClose();
-      }
-    },
-    {
-      id: 'section-remote',
-      title: 'Jump to Remote Readiness',
-      subtitle: 'Timezone overlap matrix & async communication style',
-      icon: Briefcase,
-      action: () => {
-        onNavigate('remote-readiness');
-        onClose();
-      }
-    },
-    {
-      id: 'github',
-      title: 'Open GitHub Profile',
-      subtitle: 'github.com/virenujjainiya',
-      icon: ExternalLink,
-      action: () => window.open('https://github.com/virenujjainiya', '_blank')
-    },
-    {
-      id: 'linkedin',
-      title: 'Open LinkedIn Profile',
-      subtitle: 'linkedin.com/in/ujjainiya-viren',
-      icon: ExternalLink,
-      action: () => window.open('https://linkedin.com/in/ujjainiya-viren', '_blank')
-    },
-    {
-      id: 'focustube',
-      title: 'View FocusTube Project',
-      subtitle: 'Video learning platform (React + Fastify + Supabase)',
-      icon: Code,
-      action: () => window.open('https://focus-tube-frontend-lime.vercel.app/login', '_blank')
-    },
-    {
-      id: 'section-exp',
-      title: 'Jump to Work Experience',
-      subtitle: 'WeyBee Solutions (4+ years)',
-      icon: Briefcase,
-      action: () => {
-        onNavigate('experience');
-        onClose();
-      }
-    },
-    {
-      id: 'section-skills',
-      title: 'Jump to Tech Stack',
-      subtitle: 'React, C#, .NET, Node.js, PostgreSQL',
-      icon: Sparkles,
-      action: () => {
-        onNavigate('skills');
-        onClose();
-      }
-    }
-  ];
+    }));
 
-  const filteredActions = actions.filter(
-    (a) => a.title.toLowerCase().includes(query.toLowerCase()) || a.subtitle.toLowerCase().includes(query.toLowerCase())
+    return [
+      {
+        id: 'recruiter-packet',
+        title: 'Open Recruiter Fast-Track Packet',
+        subtitle: '30-second candidate snapshot & 1-click ATS pitch copy',
+        icon: Zap,
+        action: () => {
+          if (onOpenRecruiterModal) onOpenRecruiterModal();
+          onClose();
+        }
+      },
+      ...projectActions,
+      {
+        id: 'theme-toggle',
+        title: 'Toggle Color Theme (Dark / Light)',
+        subtitle: 'Switch between Midnight Dark and Porcelain Light',
+        icon: Sun,
+        action: () => {
+          if (toggleTheme) toggleTheme();
+          onClose();
+        }
+      },
+      {
+        id: 'copy-email',
+        title: 'Copy Email Address',
+        subtitle: 'ujjainiyaviren2019@gmail.com',
+        icon: Mail,
+        action: () => {
+          navigator.clipboard.writeText('ujjainiyaviren2019@gmail.com');
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        }
+      },
+      {
+        id: 'print-pdf',
+        title: 'Print / Save Portfolio as PDF',
+        subtitle: 'Clean print-formatted resume summary view',
+        icon: Printer,
+        action: () => {
+          onClose();
+          setTimeout(() => window.print(), 150);
+        }
+      },
+      {
+        id: 'section-labs',
+        title: 'Jump to Engineering Labs',
+        subtitle: '10k virtualized grid + concurrency hook, dynamic form engine & GraphQL pipeline',
+        icon: Code,
+        action: () => {
+          onNavigate('engineering-labs');
+          onClose();
+        }
+      },
+      {
+        id: 'section-exp',
+        title: 'Jump to Work Experience',
+        subtitle: 'WeyBee Solutions (5 Years • Oct 2021 – Oct 2026)',
+        icon: Briefcase,
+        action: () => {
+          onNavigate('experience');
+          onClose();
+        }
+      },
+      {
+        id: 'section-skills',
+        title: 'Jump to Technical Skills',
+        subtitle: 'React, Next.js, TypeScript, C# .NET, Fastify, PostgreSQL',
+        icon: Sparkles,
+        action: () => {
+          onNavigate('skills');
+          onClose();
+        }
+      },
+      {
+        id: 'github',
+        title: 'Open GitHub Profile',
+        subtitle: 'github.com/virenujjainiya',
+        icon: ExternalLink,
+        action: () => {
+          window.open('https://github.com/virenujjainiya', '_blank');
+          onClose();
+        }
+      },
+      {
+        id: 'linkedin',
+        title: 'Open LinkedIn Profile',
+        subtitle: 'linkedin.com/in/ujjainiya-viren',
+        icon: ExternalLink,
+        action: () => {
+          window.open('https://linkedin.com/in/ujjainiya-viren', '_blank');
+          onClose();
+        }
+      }
+    ];
+  }, [projects, onSelectProject, onNavigate, onClose, onOpenRecruiterModal, toggleTheme]);
+
+  const filteredActions = useMemo(
+    () =>
+      actions.filter(
+        (a) =>
+          a.title.toLowerCase().includes(query.toLowerCase()) ||
+          a.subtitle.toLowerCase().includes(query.toLowerCase())
+      ),
+    [actions, query]
   );
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (onToggle) {
+          onToggle();
+        } else if (isOpen) {
+          onClose();
+        }
+        return;
+      }
+
+      if (!isOpen) return;
+
+      if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
-      }
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSelectedIndex((prev) => (filteredActions.length ? (prev + 1) % filteredActions.length : 0));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSelectedIndex((prev) =>
+          filteredActions.length ? (prev - 1 + filteredActions.length) % filteredActions.length : 0
+        );
+      } else if (e.key === 'Enter' && filteredActions[selectedIndex]) {
+        e.preventDefault();
+        filteredActions[selectedIndex].action();
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, onToggle, filteredActions, selectedIndex]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-zinc-950/60 backdrop-blur-md animate-in fade-in duration-150">
-      <div 
-        className="w-full max-w-xl bg-white dark:bg-[#11131c] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden shadow-zinc-900/10 dark:shadow-black/50 animate-in zoom-in-95 duration-150"
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-950/70 backdrop-blur-md"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-xl bg-white dark:bg-[#0d1224] border border-[#e2e8f4] dark:border-[#1e2947] rounded-2xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Search Header */}
-        <div className="flex items-center px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800 gap-3">
-          <Search size={18} className="text-zinc-400 shrink-0" />
+        <div className="flex items-center px-4 py-3.5 border-b border-[#e2e8f4] dark:border-[#1e2947] gap-3">
+          <Search size={18} className="text-slate-400 shrink-0" />
           <input
+            id="command-menu-search"
+            name="commandMenuSearch"
+            aria-label="Search projects or commands"
             type="text"
-            placeholder="Type a command or search..."
+            placeholder="Search projects (Syncware, Angolaid, Everywatch, SolarTube...) or commands..."
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
             autoFocus
-            className="w-full bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none font-sans"
+            className="w-full bg-transparent text-sm text-[#0a0f1f] dark:text-slate-100 placeholder-slate-400 focus:outline-none font-sans"
           />
-          <button 
+          <button
+            type="button"
             onClick={onClose}
-            className="p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded transition-colors"
+            className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded transition-colors"
+            aria-label="Close Command Menu"
           >
             <X size={16} />
           </button>
         </div>
 
-        {/* Action List */}
-        <div className="max-h-80 overflow-y-auto p-2 space-y-1 custom-scrollbar">
+        <div className="max-h-84 overflow-y-auto p-2 space-y-1 custom-scrollbar">
           {filteredActions.length === 0 ? (
-            <div className="py-8 text-center text-xs text-zinc-400 font-sans">
-              No matching commands found.
+            <div className="py-8 text-center text-xs text-slate-400 font-sans">
+              No matching projects or commands found.
             </div>
           ) : (
             filteredActions.map((action, idx) => {
@@ -161,33 +233,39 @@ export default function CommandMenu({ isOpen, onClose, onNavigate, onOpenRecruit
               return (
                 <button
                   key={action.id}
-                  onClick={() => {
-                    action.action();
-                    if (action.id !== 'copy-email') onClose();
-                  }}
-                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-sm transition-colors group ${
-                    selectedIndex === idx 
-                      ? 'bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200' 
-                      : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 hover:text-zinc-900 dark:hover:text-zinc-100'
-                  }`}
+                  type="button"
+                  onMouseEnter={() => setSelectedIndex(idx)}
+                  onClick={() => action.action()}
+                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-sm transition-colors group ${selectedIndex === idx
+                    ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-950 dark:text-blue-200'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/70'
+                    }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 group-hover:text-teal-600 dark:group-hover:text-teal-400 group-hover:bg-teal-50 dark:group-hover:bg-teal-950/40 transition-colors">
-                      <Icon size={16} />
-                    </div>
-                    <div>
-                      <p className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100">{action.title}</p>
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">{action.subtitle}</p>
+                  <div className="flex items-center gap-3 min-w-0">
+                    {action.projectId ? (
+                      <ProjectLogo projectId={action.projectId} size="sm" />
+                    ) : (
+                      <div className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-[#e2e8f4] dark:border-slate-700 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors shrink-0">
+                        {Icon && <Icon size={16} />}
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <p className="font-bold text-xs sm:text-sm text-[#0a0f1f] dark:text-slate-100 truncate">
+                        {action.title}
+                      </p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        {action.subtitle}
+                      </p>
                     </div>
                   </div>
 
                   {action.id === 'copy-email' && copied ? (
-                    <span className="text-[11px] text-teal-700 dark:text-teal-400 font-mono flex items-center gap-1 font-bold">
+                    <span className="text-[11px] text-blue-700 dark:text-blue-400 font-mono flex items-center gap-1 font-bold shrink-0">
                       <Check size={12} /> Copied
                     </span>
                   ) : (
-                    <span className="text-[10px] text-zinc-400 font-mono group-hover:text-zinc-600 dark:group-hover:text-zinc-300">
-                      Press ↵
+                    <span className="text-[10px] text-slate-400 font-mono shrink-0 ml-2">
+                      ↵
                     </span>
                   )}
                 </button>
@@ -196,14 +274,13 @@ export default function CommandMenu({ isOpen, onClose, onNavigate, onOpenRecruit
           )}
         </div>
 
-        {/* Footer shortcuts */}
-        <div className="px-4 py-2.5 bg-zinc-50 dark:bg-zinc-900/80 border-t border-zinc-200 dark:border-zinc-800 flex justify-between items-center text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+        <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#0a0f20] border-t border-[#e2e8f4] dark:border-[#1e2947] flex justify-between items-center text-[11px] font-mono text-slate-500 dark:text-slate-400">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
             <span>↵ Select</span>
             <span>esc Close</span>
           </div>
-          <span className="font-semibold text-zinc-700 dark:text-zinc-300">Quick Palette</span>
+          <span className="font-semibold text-slate-700 dark:text-slate-300">Quick Palette</span>
         </div>
       </div>
     </div>

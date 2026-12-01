@@ -4,19 +4,19 @@ import { hashPassword, DEFAULT_HASHES } from '../utils/crypto';
 
 const PortfolioContext = createContext(null);
 
-const STORAGE_KEY = 'portfolio_custom_data_v7';
+const STORAGE_KEY = 'portfolio_custom_data_v9';
 const AUTH_KEY = 'portfolio_admin_auth_v1';
 const PWD_HASH_KEY = 'portfolio_admin_pwd_hash_v1';
-const THEME_KEY = 'portfolio_theme_mode_v1';
+const THEME_KEY = 'portfolio_theme_mode_v2';
 
 export function PortfolioProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem(THEME_KEY);
-      if (saved) return saved;
-      return 'dark'; // Default to modern elite dark mode
+      if (saved === 'dark' || saved === 'light') return saved;
+      return 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
@@ -25,11 +25,9 @@ export function PortfolioProvider({ children }) {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        // Ensure role is updated to Software Engineer even if old cache exists
-        if (parsed?.personal?.role === 'Full-Stack Engineer' || !parsed?.personal?.role) {
-          parsed.personal.role = 'Software Engineer';
+        if (parsed?.personal && Array.isArray(parsed?.projects) && Array.isArray(parsed?.experience)) {
+          return parsed;
         }
-        return parsed;
       }
     } catch (e) {
       console.error('Failed to load saved portfolio data', e);
@@ -48,7 +46,6 @@ export function PortfolioProvider({ children }) {
   const [isEditing, setIsEditing] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
 
-  // Sync theme to document element & localStorage
   useEffect(() => {
     try {
       localStorage.setItem(THEME_KEY, theme);
@@ -66,7 +63,6 @@ export function PortfolioProvider({ children }) {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  // Sync to localStorage
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -79,7 +75,6 @@ export function PortfolioProvider({ children }) {
     try {
       const inputHash = await hashPassword(password);
       const customHash = localStorage.getItem(PWD_HASH_KEY);
-
       const isValid = (customHash && inputHash === customHash) || DEFAULT_HASHES.includes(inputHash);
 
       if (isValid) {

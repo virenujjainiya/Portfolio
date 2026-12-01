@@ -31,31 +31,33 @@ export default function AuthModal({ isOpen, onClose }) {
         setError(true);
         setTimeout(() => setError(false), 2500);
       }
-    } catch (err) {
+    } catch {
       setLoading(false);
       setError(true);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/40 backdrop-blur-md animate-in fade-in duration-150">
-      <div 
-        className="w-full max-w-sm bg-white border border-zinc-200 rounded-2xl shadow-2xl p-6 relative overflow-hidden shadow-zinc-900/15"
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md">
+      <div
+        className="w-full max-w-sm bg-white dark:bg-[#0d1224] border border-[#e2e8f4] dark:border-[#1e2947] rounded-2xl shadow-2xl p-6 relative overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-start mb-5">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-teal-50 border border-teal-100 text-teal-700 shadow-2xs">
-              {success ? <Unlock size={20} className="text-teal-600" /> : <Lock size={20} />}
+            <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 text-blue-700 dark:text-blue-400">
+              {success ? <Unlock size={20} /> : <Lock size={20} />}
             </div>
             <div>
-              <h3 className="font-extrabold text-base text-zinc-950">Editor Authentication</h3>
-              <p className="text-xs text-zinc-500 font-medium">SHA-256 Protected Verification</p>
+              <h3 className="font-extrabold text-base text-[#0a0f1f] dark:text-white">Editor Authentication</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">SHA-256 Protected Verification</p>
             </div>
           </div>
-          <button 
+          <button
+            type="button"
             onClick={onClose}
-            className="p-1 rounded text-zinc-400 hover:text-zinc-600 transition-colors"
+            className="p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+            aria-label="Close authentication modal"
           >
             <X size={18} />
           </button>
@@ -63,21 +65,23 @@ export default function AuthModal({ isOpen, onClose }) {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-mono font-semibold text-zinc-600 mb-1.5">
+            <label htmlFor="admin-password" className="block text-xs font-mono font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
               Enter Admin Password
             </label>
             <div className="relative">
               <input
+                id="admin-password"
+                name="adminPassword"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 autoFocus
-                className={`w-full bg-zinc-50 border rounded-lg px-3.5 py-2 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none transition-colors ${
-                  error ? 'border-red-500 bg-red-50/20' : 'border-zinc-300 focus:border-teal-600 focus:bg-white'
+                className={`w-full bg-slate-50 dark:bg-slate-900 border rounded-lg px-3.5 py-2 text-sm text-[#0a0f1f] dark:text-white placeholder-slate-400 focus:outline-none transition-colors ${
+                  error ? 'border-red-500 bg-red-50/20' : 'border-[#e2e8f4] dark:border-[#1e2947] focus:border-blue-500'
                 }`}
               />
-              <KeyRound size={16} className="absolute right-3 top-2.5 text-zinc-400" />
+              <KeyRound size={16} className="absolute right-3 top-2.5 text-slate-400" />
             </div>
 
             {error && (
@@ -86,18 +90,18 @@ export default function AuthModal({ isOpen, onClose }) {
               </p>
             )}
             {success && (
-              <p className="flex items-center gap-1 text-[11px] text-teal-700 mt-1.5 font-mono font-bold">
+              <p className="flex items-center gap-1 text-[11px] text-blue-700 dark:text-blue-400 mt-1.5 font-mono font-bold">
                 <Check size={12} /> Authenticated! Unlocking editor...
               </p>
             )}
           </div>
 
-          <div className="p-2.5 rounded-lg bg-zinc-50 border border-zinc-200 text-[11px] text-zinc-600 font-mono flex items-center justify-between">
-            <span>Default passcode: <code className="text-teal-700 font-bold">admin</code></span>
+          <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-[#e2e8f4] dark:border-[#1e2947] text-[11px] text-slate-600 dark:text-slate-400 font-mono flex items-center justify-between">
+            <span>Default passcode: <code className="text-blue-700 dark:text-blue-400 font-bold">admin</code></span>
             <button
               type="button"
               onClick={() => setPassword('admin')}
-              className="text-xs text-teal-700 hover:underline font-bold"
+              className="text-xs text-blue-700 dark:text-blue-400 hover:underline font-bold"
             >
               Auto-fill
             </button>
@@ -106,7 +110,7 @@ export default function AuthModal({ isOpen, onClose }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md shadow-teal-600/25 flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading && <Loader2 size={14} className="animate-spin" />}
             <span>Unlock In-Place Editor</span>

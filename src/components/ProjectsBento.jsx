@@ -1,133 +1,310 @@
-import React from 'react';
-import { ExternalLink, CheckCircle2, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { ExternalLink, ArrowUpRight } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import EditableText from './EditableText';
-import FocusTubePreview from './previews/FocusTubePreview';
-import EcomFinancePreview from './previews/EcomFinancePreview';
-import EnterpriseCaseStudyBanner from './previews/EnterpriseCaseStudyBanner';
+import ProjectLogo from './ProjectLogo';
 
-export default function ProjectsBento() {
-  const { data, updateProject, updateProjectHighlight } = usePortfolio();
-  const { projects } = data;
+const SYNCWARE_NODES = [
+  {
+    id: 'core',
+    title: 'Integration Core',
+    meta: '100+ screens · 6k→2k',
+    detail: 'Virtualized orders/inventory grid, Play/Pause concurrency hook & Shopify GraphQL migration.'
+  },
+  {
+    id: 'admin',
+    title: 'Admin App',
+    meta: '~20 screens · Vite',
+    detail: 'Tenant configuration, connector health monitoring, and role-based operations console.'
+  },
+  {
+    id: 'retailer',
+    title: 'Retailer App',
+    meta: '~30–40 screens · Auth',
+    detail: 'Self-service merchant onboarding, order sync rules, and fulfillment telemetry.'
+  },
+  {
+    id: 'backend',
+    title: 'Channel & API Layer',
+    meta: 'C# .NET · GraphQL · SOAP',
+    detail: 'Extended .NET Web API endpoints, background export scheduler alerts & SQL tuning.'
+  }
+];
 
-  const PREVIEW_MAP = {
-    syncware: () => <EnterpriseCaseStudyBanner projectId="syncware" />,
-    everywatch: () => <EnterpriseCaseStudyBanner projectId="everywatch" />,
-    focustube: FocusTubePreview,
-    ecomfinance: EcomFinancePreview
-  };
+function SyncwareSchematic() {
+  const [activeNode, setActiveNode] = useState(SYNCWARE_NODES[0]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 mb-2">
-            <Sparkles size={13} className="text-teal-600 dark:text-teal-400" />
-            <span>Production Systems & Applications</span>
+    <div className="rounded-xl border border-[#d8e1f0] dark:border-[#1e2947] bg-slate-50/70 dark:bg-[#080d1c]/70 p-4 space-y-3">
+      <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400">
+        <span>System topology · 3 apps</span>
+        <span className="text-blue-600 dark:text-blue-400 font-semibold">4.2 yrs ownership</span>
+      </div>
+
+      {/* Interactive Wireframe Node Graph */}
+      <div className="space-y-2">
+        <button
+          type="button"
+          onMouseEnter={() => setActiveNode(SYNCWARE_NODES[0])}
+          onClick={() => setActiveNode(SYNCWARE_NODES[0])}
+          className={`w-full text-left px-3 py-2 rounded-lg border transition-colors ${
+            activeNode.id === 'core'
+              ? 'border-blue-500 bg-white dark:bg-[#0d1428] shadow-2xs'
+              : 'border-[#d8e1f0] dark:border-[#1e2947] bg-white/70 dark:bg-[#0b1021]/70 hover:border-blue-400/50'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-[#0a0f1f] dark:text-white">
+              {SYNCWARE_NODES[0].title}
+            </span>
+            <span className="text-[10px] font-mono text-blue-600 dark:text-blue-400">
+              {SYNCWARE_NODES[0].meta}
+            </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
-            Featured Products & Systems
+        </button>
+
+        {/* Branching hairline connector */}
+        <div className="flex items-center justify-around h-3 px-10" aria-hidden="true">
+          <div className="w-px h-full bg-[#cbd5e1] dark:bg-[#1e2947]" />
+          <div className="flex-1 h-px bg-[#cbd5e1] dark:bg-[#1e2947] -mt-3" />
+          <div className="w-px h-full bg-[#cbd5e1] dark:bg-[#1e2947]" />
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          {SYNCWARE_NODES.slice(1, 3).map((node) => {
+            const isSelected = activeNode.id === node.id;
+            return (
+              <button
+                key={node.id}
+                type="button"
+                onMouseEnter={() => setActiveNode(node)}
+                onClick={() => setActiveNode(node)}
+                className={`text-left px-2.5 py-2 rounded-lg border transition-colors ${
+                  isSelected
+                    ? 'border-blue-500 bg-white dark:bg-[#0d1428] shadow-2xs'
+                    : 'border-[#d8e1f0] dark:border-[#1e2947] bg-white/70 dark:bg-[#0b1021]/70 hover:border-blue-400/50'
+                }`}
+              >
+                <div className="text-[11px] font-bold text-[#0a0f1f] dark:text-white">
+                  {node.title}
+                </div>
+                <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                  {node.meta}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex justify-center h-2" aria-hidden="true">
+          <div className="w-px h-full bg-[#cbd5e1] dark:bg-[#1e2947]" />
+        </div>
+
+        <button
+          type="button"
+          onMouseEnter={() => setActiveNode(SYNCWARE_NODES[3])}
+          onClick={() => setActiveNode(SYNCWARE_NODES[3])}
+          className={`w-full text-left px-3 py-2 rounded-lg border transition-colors ${
+            activeNode.id === 'backend'
+              ? 'border-blue-500 bg-white dark:bg-[#0d1428] shadow-2xs'
+              : 'border-[#d8e1f0] dark:border-[#1e2947] bg-white/70 dark:bg-[#0b1021]/70 hover:border-blue-400/50'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-[#0a0f1f] dark:text-white">
+              {SYNCWARE_NODES[3].title}
+            </span>
+            <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+              {SYNCWARE_NODES[3].meta}
+            </span>
+          </div>
+        </button>
+      </div>
+
+      {/* Live readout of hovered/selected node */}
+      <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed pt-2 border-t border-[#d8e1f0]/80 dark:border-[#1e2947]">
+        <span className="font-mono font-semibold text-blue-600 dark:text-blue-400 mr-1.5">
+          {activeNode.title}:
+        </span>
+        {activeNode.detail}
+      </p>
+    </div>
+  );
+}
+
+export default function ProjectsBento({ onSelectProject }) {
+  const { data, updateProject, updateProjectHighlight } = usePortfolio();
+  const { projects } = data;
+  const [filter, setFilter] = useState('all');
+
+  const filteredProjects = projects.filter((p) =>
+    filter === 'all' ? true : p.category === filter
+  );
+
+  const enterpriseCount = projects.filter((p) => p.category === 'enterprise').length;
+  const productCount = projects.filter((p) => p.category === 'product').length;
+
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-[#d8e1f0] dark:border-[#1e2947]">
+        <div>
+          <span className="text-xs font-mono text-blue-600 dark:text-blue-400 font-medium block mb-1">
+            01 / Selected Work
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0a0f1f] dark:text-white">
+            Featured Projects
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 font-medium mt-1">
-            Enterprise platforms and scalable software architectures built end-to-end.
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xl">
+            Production systems architected and shipped end-to-end. Open any project for interactive UI previews and full work breakdowns.
           </p>
+        </div>
+
+        <div className="flex items-center gap-4 text-xs font-mono self-start sm:self-auto pb-1">
+          {[
+            { id: 'all', label: `All (${projects.length})` },
+            { id: 'enterprise', label: `Enterprise (${enterpriseCount})` },
+            { id: 'product', label: `Live Apps (${productCount})` }
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setFilter(tab.id)}
+              className={`pb-1 transition-colors whitespace-nowrap border-b-2 ${
+                filter === tab.id
+                  ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 font-bold'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {projects.map((project, idx) => {
-          const PreviewComponent = PREVIEW_MAP[project.id];
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {filteredProjects.map((project, idx) => {
+          const isFeatured = project.id === 'syncware';
+          const visibleHighlights = isFeatured
+            ? project.highlights.slice(0, 4)
+            : project.highlights.slice(0, 3);
+          const visibleTech = project.tech.slice(0, isFeatured ? 7 : 5);
+          const remainingTech = project.tech.length - visibleTech.length;
+          const inlineMetrics = (project.metrics || [])
+            .map((m) => m.value)
+            .join(' · ');
 
           return (
-            <div
+            <article
               key={project.id}
-              className="bento-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between group relative overflow-hidden space-y-5 cursor-default"
+              className={`bento-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5 group relative ${
+                isFeatured ? 'md:col-span-2' : ''
+              }`}
             >
-              {/* 1. Visual Architecture Preview Frame */}
-              {PreviewComponent && (
-                <div className="w-full group-hover:scale-[1.005] transition-transform duration-200">
-                  <PreviewComponent />
-                </div>
-              )}
-
-              {/* 2. Text Details & Highlights */}
-              <div className="space-y-3 pt-1">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono text-teal-700 dark:text-teal-400 font-bold tracking-wide uppercase">
-                        Product Dossier 0{idx + 1}
-                      </span>
-                      {project.company && (
-                        <span className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 font-semibold">
-                          • {project.company}
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors mt-0.5">
-                      <EditableText
-                        value={project.name}
-                        onSave={(val) => updateProject(project.id, 'name', val)}
-                      />
-                    </h3>
-                  </div>
-
-                  {project.link ? (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-900 dark:bg-teal-600 hover:bg-teal-600 dark:hover:bg-teal-500 text-xs font-semibold text-white transition-all shadow-sm shrink-0 hover:shadow-md hover:shadow-teal-600/20"
-                    >
-                      <span>Live App</span>
-                      <ExternalLink size={13} />
-                    </a>
-                  ) : (
-                    <span className="text-[10px] font-mono text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-700 font-semibold shrink-0">
-                      SaaS Platform
-                    </span>
-                  )}
-                </div>
-
-                <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal">
-                  <EditableText
-                    value={project.description}
-                    onSave={(val) => updateProject(project.id, 'description', val)}
-                    multiline={true}
-                    className="w-full"
-                  />
-                </div>
-
-                {/* Highlights List */}
-                <div className="space-y-2 pt-1">
-                  {project.highlights.map((h, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                      <CheckCircle2 size={15} className="text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
-                      <div className="flex-1">
-                        <EditableText
-                          value={h}
-                          onSave={(val) => updateProjectHighlight(project.id, i, val)}
-                          multiline={true}
-                          className="w-full"
-                        />
+              <div className={isFeatured ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-start' : 'space-y-4'}>
+                <div className={isFeatured ? 'lg:col-span-7 space-y-4' : 'space-y-4'}>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-start gap-3.5 min-w-0">
+                      <ProjectLogo projectId={project.id} size={isFeatured ? 'lg' : 'md'} />
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-500">
+                          <span className="text-blue-600 dark:text-blue-400 font-semibold">
+                            [0{idx + 1}]
+                          </span>
+                          <span>·</span>
+                          <span className="truncate">{project.company}</span>
+                          <span>·</span>
+                          <span>{project.period}</span>
+                        </div>
+                        <h3 className="text-lg sm:text-xl font-extrabold text-[#0a0f1f] dark:text-white mt-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                          <EditableText
+                            value={project.name}
+                            onSave={(val) => updateProject(project.id, 'name', val)}
+                          />
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                          {project.role}
+                        </p>
                       </div>
                     </div>
-                  ))}
+
+                    {project.link ? (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-blue-600 dark:text-blue-400 hover:underline shrink-0"
+                      >
+                        <span>{project.linkLabel || 'Live'}</span>
+                        <ExternalLink size={12} />
+                      </a>
+                    ) : (
+                      <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 shrink-0 hidden sm:inline">
+                        {project.statusLabel}
+                      </span>
+                    )}
+                  </div>
+
+                  {inlineMetrics && (
+                    <p className="text-[11px] sm:text-xs font-mono text-slate-500 dark:text-slate-400 py-2 border-y border-slate-200/75 dark:border-[#1e2947]/80">
+                      {inlineMetrics}
+                    </p>
+                  )}
+
+                  <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <EditableText
+                      value={project.description}
+                      onSave={(val) => updateProject(project.id, 'description', val)}
+                      multiline={true}
+                      className="w-full"
+                    />
+                  </div>
+
+                  <ul className="space-y-1.5 pt-1">
+                    {visibleHighlights.map((h, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
+                      >
+                        <span className="text-blue-600 dark:text-blue-400 font-bold select-none mt-0.5">
+                          ›
+                        </span>
+                        <div className="flex-1">
+                          <EditableText
+                            value={h}
+                            onSave={(val) => updateProjectHighlight(project.id, i, val)}
+                            multiline={true}
+                            className="w-full"
+                          />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
+
+                {isFeatured && (
+                  <div className="lg:col-span-5">
+                    <SyncwareSchematic />
+                  </div>
+                )}
               </div>
 
-              {/* 3. Tech Stack Badges with Prominent Teal Hover */}
-              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 rounded-md text-xs font-mono bg-zinc-100/90 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-300 hover:bg-teal-50/60 dark:hover:bg-teal-950/40 transition-all font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
+              <div className="pt-4 border-t border-slate-200/70 dark:border-[#1e2947] flex flex-wrap items-center justify-between gap-3">
+                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  {visibleTech.join(' · ')}
+                  {remainingTech > 0 ? ` · +${remainingTech} more` : ''}
+                </p>
+
+                <button
+                  type="button"
+                  data-cursor-label="Preview ↗"
+                  onClick={() => onSelectProject && onSelectProject(project)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors shrink-0 ml-auto"
+                >
+                  <span>Preview &amp; Work Breakdown</span>
+                  <ArrowUpRight size={14} />
+                </button>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>
