@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Check, Copy, Clock, Globe, Briefcase, Printer, Mail, Zap } from 'lucide-react';
+import { X, Check, Copy, Clock, Globe, Briefcase, FileDown, Mail, Zap } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import ProjectLogo from './ProjectLogo';
 
@@ -43,14 +43,14 @@ Shipped Projects & Impact:
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-slate-950/75 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-white dark:bg-[#0d1224] border border-[#e2e8f4] dark:border-[#1e2947] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-2xl bg-white dark:bg-[#0d1224] border border-[#e2e8f4] dark:border-[#1e2947] rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-5 border-b border-[#e2e8f4] dark:border-[#1e2947] flex items-center justify-between bg-slate-50/80 dark:bg-[#0a0f20]">
+        <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[#e2e8f4] dark:border-[#1e2947] flex items-center justify-between bg-slate-50/80 dark:bg-[#0a0f20]">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-500/25">
               <Zap size={18} />
@@ -172,11 +172,11 @@ Shipped Projects & Impact:
           </div>
         </div>
 
-        <div className="px-6 py-4 border-t border-[#e2e8f4] dark:border-[#1e2947] bg-slate-50/80 dark:bg-[#0a0f20] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-4 border-t border-[#e2e8f4] dark:border-[#1e2947] bg-slate-50/80 dark:bg-[#0a0f20] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={handleCopyPitch}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-xs transition-all shadow-sm active:scale-95"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-xs transition-all shadow-sm active:scale-95"
           >
             {copied ? (
               <>
@@ -191,22 +191,19 @@ Shipped Projects & Impact:
             )}
           </button>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                setTimeout(() => window.print(), 150);
-              }}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-[#e2e8f4] dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-blue-500 font-semibold text-xs transition-all"
+          <div className="grid grid-cols-2 sm:flex items-center gap-2">
+            <a
+              href="/Viren_Ujjainiya_Resume.pdf"
+              download="Viren_Ujjainiya_Resume.pdf"
+              className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-white dark:bg-slate-800 border border-[#e2e8f4] dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-blue-500 font-semibold text-xs transition-all"
             >
-              <Printer size={14} className="text-blue-600 dark:text-blue-400" />
-              <span>Print PDF</span>
-            </button>
+              <FileDown size={14} className="text-blue-600 dark:text-blue-400" />
+              <span>Resume PDF</span>
+            </a>
 
             <a
               href={`mailto:${personal.email}?subject=Engineering Opportunity`}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0a0f1f] dark:bg-white text-white dark:text-[#0a0f1f] font-semibold text-xs hover:bg-blue-600 dark:hover:bg-blue-100 transition-all shadow-sm"
+              className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-[#0a0f1f] dark:bg-white text-white dark:text-[#0a0f1f] font-semibold text-xs hover:bg-blue-600 dark:hover:bg-blue-100 transition-all shadow-sm"
             >
               <Mail size={14} />
               <span>Email Viren</span>

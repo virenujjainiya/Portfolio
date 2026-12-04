@@ -52,28 +52,28 @@ export default function PipelineVisualizer() {
   };
 
   return (
-    <div className="bento-card rounded-2xl p-5 sm:p-6 space-y-4">
+    <div className="bento-card rounded-2xl p-4 sm:p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e2e8f4] dark:border-[#1e2947]">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/25">
+        <div className="flex items-start sm:items-center gap-2.5">
+          <div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/25 shrink-0">
             <Network size={18} />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-bold text-sm sm:text-base text-[#0a0f1f] dark:text-slate-100">
-                Shopify GraphQL Migration & C#/.NET Export Scheduler
+                Shopify GraphQL Migration &amp; C#/.NET Export Scheduler
               </h3>
               <span className="text-[10px] font-mono text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 px-2 py-0.5 rounded-full font-bold">
                 Syncware Architecture
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               End-to-end flow connecting GraphQL storefront sync, concurrency hooks, and background export alerts.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center bg-slate-100 dark:bg-slate-900 border border-[#e2e8f4] dark:border-[#1e2947] rounded-xl p-0.5 text-xs font-mono">
             <button
               type="button"

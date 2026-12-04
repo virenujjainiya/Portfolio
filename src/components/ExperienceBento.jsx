@@ -27,7 +27,7 @@ export default function ExperienceBento({ onSelectProject }) {
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0a0f1f] dark:text-white">
             Work History
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p className="font-editorial text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
             5 years of production frontend &amp; full-stack engineering at WeyBee Solutions Pvt Ltd.
           </p>
         </div>
@@ -37,10 +37,10 @@ export default function ExperienceBento({ onSelectProject }) {
         </span>
       </div>
 
-      <div className="relative pl-6 sm:pl-8 border-l border-[#d8e1f0] dark:border-[#1e2947] space-y-8 ml-1.5">
+      <div className="relative pl-5 sm:pl-8 border-l-2 border-[#cbd5e1]/80 dark:border-[#1f2c4d] space-y-6 sm:space-y-8 ml-1.5 sm:ml-2">
         {experience.map((job) => (
-          <div key={job.id} className="relative surface-static rounded-2xl p-5 sm:p-6 space-y-4">
-            <span className="absolute -left-[30px] sm:-left-[38px] top-6 w-2.5 h-2.5 rounded-full bg-blue-600 dark:bg-blue-400 ring-4 ring-[#f5f7fb] dark:ring-[#060812]" />
+          <div key={job.id} className="relative surface-static rounded-2xl p-4 sm:p-6 space-y-4">
+            <span className="absolute -left-[27px] sm:-left-[39px] top-6 w-3 h-3 rounded-full bg-blue-600 dark:bg-blue-400 ring-4 ring-[#f5f7fb] dark:ring-[#060812]" />
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-3">
@@ -76,7 +76,7 @@ export default function ExperienceBento({ onSelectProject }) {
             </div>
 
             {job.projectsOwned && job.projectsOwned.length > 0 && (
-              <div className="flex flex-wrap gap-2 pt-0.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
                 {job.projectsOwned.map((owned) => {
                   const matchedProj = findProjectById(owned.id);
                   return (
@@ -84,23 +84,27 @@ export default function ExperienceBento({ onSelectProject }) {
                       key={owned.id}
                       type="button"
                       onClick={() => matchedProj && onSelectProject && onSelectProject(matchedProj)}
-                      className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white/60 dark:bg-[#0d1224]/60 hover:border-blue-500/50 text-left transition-colors group"
+                      className="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl border border-slate-200/90 dark:border-[#1f2c4d] bg-white/75 dark:bg-[#0d1224]/75 hover:border-blue-500/60 text-left transition-colors group"
                     >
-                      <ProjectLogo projectId={owned.id} size="xs" />
-                      <span className="text-xs font-medium text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
-                        {owned.name}
-                      </span>
-                      <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 hidden sm:inline">
-                        {owned.badge}
-                      </span>
-                      <ArrowUpRight size={12} className="text-slate-400 group-hover:text-blue-500" />
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <ProjectLogo projectId={owned.id} size="xs" />
+                        <div className="min-w-0">
+                          <span className="text-xs font-semibold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 block truncate">
+                            {owned.name}
+                          </span>
+                          <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 block truncate">
+                            {owned.badge}
+                          </span>
+                        </div>
+                      </div>
+                      <ArrowUpRight size={13} className="text-slate-400 group-hover:text-blue-500 shrink-0" />
                     </button>
                   );
                 })}
               </div>
             )}
 
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <ul className="space-y-2 font-editorial text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
               {job.highlights.map((point, i) => (
                 <li key={i} className="flex items-start gap-2.5 group/bullet">
                   <span className="text-blue-600 dark:text-blue-400 font-bold select-none mt-0.5">›</span>

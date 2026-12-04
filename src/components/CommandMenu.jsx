@@ -9,7 +9,7 @@ import {
   Code,
   Sparkles,
   Sun,
-  Printer,
+  FileDown,
   Zap
 } from 'lucide-react';
 import ProjectLogo from './ProjectLogo';
@@ -79,12 +79,17 @@ export default function CommandMenu({
       },
       {
         id: 'print-pdf',
-        title: 'Print / Save Portfolio as PDF',
-        subtitle: 'Clean print-formatted resume summary view',
-        icon: Printer,
+        title: 'Download Latest Resume (PDF)',
+        subtitle: 'Download Viren_Ujjainiya_Resume.pdf (5 yrs, Syncware, Angolaid, Everywatch)',
+        icon: FileDown,
         action: () => {
           onClose();
-          setTimeout(() => window.print(), 150);
+          const link = document.createElement('a');
+          link.href = '/Viren_Ujjainiya_Resume.pdf';
+          link.download = 'Viren_Ujjainiya_Resume.pdf';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
         }
       },
       {
@@ -222,7 +227,7 @@ export default function CommandMenu({
           </button>
         </div>
 
-        <div className="max-h-84 overflow-y-auto p-2 space-y-1 custom-scrollbar">
+        <div className="max-h-[21rem] overflow-y-auto p-2 space-y-1 custom-scrollbar">
           {filteredActions.length === 0 ? (
             <div className="py-8 text-center text-xs text-slate-400 font-sans">
               No matching projects or commands found.

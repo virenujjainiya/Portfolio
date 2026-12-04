@@ -1,0 +1,137 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 11795 >>
+stream
+BT /F2 16.50 Tf 0.110 0.310 0.850 rg 1 0 0 1 36.00 804.00 Tm (Viren Ujjainiya) Tj ET
+BT /F1 9.20 Tf 0.240 0.300 0.400 rg 1 0 0 1 366.52 805.00 Tm (Senior Frontend \(SDE 2\) & Full-Stack Engineer) Tj ET
+BT /F1 7.90 Tf 0.260 0.330 0.440 rg 1 0 0 1 36.00 790.50 Tm (Rajkot, India \(Open to Global Remote\) | ujjainiyaviren2019@gmail.com | +91-9512720460 | linkedin.com/in/ujjainiya-viren | github.com/virenujjainiya) Tj ET
+q 1.10 w 0.110 0.310 0.850 RG 36.00 786.00 m 559.28 786.00 l S Q
+BT /F2 8.80 Tf 0.110 0.310 0.850 rg 1 0 0 1 36.00 775.50 Tm (SUMMARY) Tj ET
+q 0.70 w 0.760 0.830 0.920 RG 36.00 772.70 m 559.28 772.70 l S Q
+BT /F1 8.40 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.00 763.30 Tm (Full-Stack & Senior Frontend Engineer with 5 years of production experience \(4.2 years on Syncware across Syncware App, Admin App,) Tj ET
+BT /F1 8.40 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.00 752.50 Tm (and Retailer App\) across React, TypeScript, C#, .NET Web API, SQL Server, Next.js, Node.js, Fastify, Python, and PostgreSQL) Tj ET
+BT /F1 8.40 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.00 741.70 Tm (\(Supabase\). Sole frontend engineer across 100+ Syncware screens, Angolaid, and Everywatch CMS, with hands-on ownership of legacy) Tj ET
+BT /F1 8.40 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.00 730.90 Tm (migrations, performance optimization, REST/GraphQL/SOAP APIs, code reviews, and AI-assisted delivery.) Tj ET
+BT /F2 8.80 Tf 0.110 0.310 0.850 rg 1 0 0 1 36.00 713.10 Tm (WORK EXPERIENCE) Tj ET
+q 0.70 w 0.760 0.830 0.920 RG 36.00 710.30 m 559.28 710.30 l S Q
+BT /F2 9.20 Tf 0.040 0.060 0.120 rg 1 0 0 1 36.00 700.90 Tm (Software Engineer) Tj ET
+BT /F1 8.20 Tf 0.320 0.380 0.480 rg 1 0 0 1 484.98 700.90 Tm (Jun 2022 - Oct 2026) Tj ET
+BT /F3 8.20 Tf 0.280 0.340 0.440 rg 1 0 0 1 36.00 690.30 Tm (WeyBee Solutions Pvt Ltd - Rajkot, India) Tj ET
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 679.80 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 679.80 Tm (Syncware Project \(Syncware App, Admin App, Retailer App\):) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 286.22 679.80 Tm (Sole frontend engineer across 100+ screens \(syncware.com\), building the) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 669.40 Tm (Admin App \(~20 screens, React, Vite, Redux Toolkit\) and Retailer App \(~30-40 screens\) from scratch and migrating 50-60 legacy ASP.NET) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 659.00 Tm (Web Forms screens into the Syncware App.) Tj ET
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 647.40 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 647.40 Tm (Legacy Upgrade & Grid Refactoring:) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 190.86 647.40 Tm (Upgraded the main React codebase from React 13 to React 17 with KendoReact and Bootstrap in) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 637.00 Tm (~2 days, and refactored a ~6,000-line data grid page down to ~2,000 lines by separating filters, search, grid, and export modules.) Tj ET
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 625.40 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 625.40 Tm (Performance, Hooks & HOCs:) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 164.73 625.40 Tm (Improved large-dataset rendering with virtualization, pagination, and memoization; built a custom) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 615.00 Tm (concurrency hook for multi-row Play/Pause background sync without race conditions alongside reusable Higher-Order Components \(HOCs\).) Tj ET
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 603.40 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 603.40 Tm (Backend \(.NET Web API\), SQL Server & Workers:) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 240.84 603.40 Tm (Built and extended C#/.NET Web API endpoints, business logic, and SQL Server) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 593.00 Tm (integrations, and worked on export scheduler and background worker jobs connected to frontend status alerts.) Tj ET
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 581.40 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 581.40 Tm (Integrations, Auth & RBAC:) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 156.00 581.40 Tm (Completed Shopify's mandatory REST-to-GraphQL migration, maintained WooCommerce and SOAP/REST) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 571.00 Tm (integrations, and implemented app-wide RBAC, Google OAuth 2.0, cookie/localStorage sessions, Stripe payment forms, and) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 560.60 Tm (Segment/UserMaven/ProductFruit tracking.) Tj ET
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 549.00 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 549.00 Tm (Ticket Grooming, Code Reviews & AI Workflow:) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 235.33 549.00 Tm (Groomed Jira tickets in depth on edge cases and implementation do's and don'ts,) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 538.60 Tm (reviewed team code to cut unnecessary API calls and re-renders, and used Cursor to ship new screens and integrations in 2-3 days.) Tj ET
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 527.00 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 527.00 Tm (Angolaid Project \(2 Months | Developer Portal, iOS, Android\):) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 288.06 527.00 Tm (Built a Next.js Developer Portal \(UI + API docs\), contributed to Python) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 516.60 Tm (ML/face recognition backend services, introduced TypeScript + Zod validation, refactored ~6,000-line and ~2,000-line components down to) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 506.20 Tm (~600 and ~400 lines, and worked on Kotlin/Swift mobile scanning \(OpenCV, ML Kit, VisionCamera\).) Tj ET
+BT /F2 8.00 Tf 0.040 0.060 0.120 rg 1 0 0 1 36.00 494.60 Tm (Tech Stack:) Tj ET
+BT /F1 8.00 Tf 0.150 0.200 0.290 rg 1 0 0 1 83.13 494.60 Tm (React.js, Next.js, TypeScript, JavaScript \(ES6+\), Redux Toolkit, Zustand, Vite, KendoReact, Ant Design, Bootstrap, C#, .NET Web) Tj ET
+BT /F1 8.00 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.00 484.60 Tm (API, Python, SQL Server, GraphQL, REST, SOAP, Zod.) Tj ET
+BT /F2 9.20 Tf 0.040 0.060 0.120 rg 1 0 0 1 36.00 471.30 Tm (Junior Software Engineer) Tj ET
+BT /F1 8.20 Tf 0.320 0.380 0.480 rg 1 0 0 1 484.98 471.30 Tm (Oct 2021 - Jun 2022) Tj ET
+BT /F3 8.20 Tf 0.280 0.340 0.440 rg 1 0 0 1 36.00 460.70 Tm (WeyBee Solutions Pvt Ltd - Rajkot, India) Tj ET
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 450.20 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 450.20 Tm (Everywatch CMS:) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 117.52 450.20 Tm (Built the production CMS frontend as the sole frontend developer in 6 months using React, Redux, Ant Design, and) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 439.80 Tm (Bootstrap across 15+ backend .NET Web APIs.) Tj ET
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 428.20 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 428.20 Tm (Dynamic Form Engine & Authoring:) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 188.10 428.20 Tm (Built a JSON-driven form engine with live validation and inline text-to-input editing, along with a photo) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 417.80 Tm (gallery, rich-text editor, registration, session auth, and role permissions.) Tj ET
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 406.20 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 406.20 Tm (Performance Optimization:) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 153.73 406.20 Tm (Fixed grid re-render bottlenecks with memoized components and centralized Redux state.) Tj ET
+BT /F2 8.00 Tf 0.040 0.060 0.120 rg 1 0 0 1 36.00 394.60 Tm (Tech Stack:) Tj ET
+BT /F1 8.00 Tf 0.150 0.200 0.290 rg 1 0 0 1 83.13 394.60 Tm (React.js, Redux, JavaScript \(ES6+\), Ant Design, Bootstrap, C# .NET Web APIs.) Tj ET
+BT /F2 8.80 Tf 0.110 0.310 0.850 rg 1 0 0 1 36.00 378.30 Tm (PROJECTS) Tj ET
+q 0.70 w 0.760 0.830 0.920 RG 36.00 375.50 m 559.28 375.50 l S Q
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 366.10 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 366.10 Tm (EcomFinance Analytics | Live App:) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 185.39 366.10 Tm (Built a multi-vendor e-commerce profitability app using Next.js 14 App Router, TypeScript, Tailwind) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 355.70 Tm (CSS, and Supabase \(PostgreSQL with Row Level Security\) for Meesho/Amazon/Flipkart seller P&L tracking, with a SheetJS + Zod parser) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 345.30 Tm (for 1,000+ row Excel reports, TanStack Table, and Recharts.) Tj ET
+BT /F2 8.60 Tf 0.110 0.310 0.850 rg 1 0 0 1 38.00 333.70 Tm (*) Tj ET
+BT /F2 8.25 Tf 0.040 0.060 0.120 rg 1 0 0 1 46.00 333.70 Tm (SolarTube | Live App:) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 133.12 333.70 Tm (Built a full-stack YouTube learning PWA using React, TypeScript, Vite, Zustand, and React Query on the frontend,) Tj ET
+BT /F1 8.25 Tf 0.150 0.200 0.290 rg 1 0 0 1 46.00 323.30 Tm (with Fastify, Supabase \(PostgreSQL\), Firebase Auth, and node-cron syncing curated videos via YouTube Data API v3.) Tj ET
+BT /F2 8.80 Tf 0.110 0.310 0.850 rg 1 0 0 1 36.00 306.20 Tm (TECHNICAL SKILLS) Tj ET
+q 0.70 w 0.760 0.830 0.920 RG 36.00 303.40 m 559.28 303.40 l S Q
+BT /F2 8.15 Tf 0.040 0.060 0.120 rg 1 0 0 1 36.00 294.00 Tm (Languages:) Tj ET
+BT /F1 8.15 Tf 0.150 0.200 0.290 rg 1 0 0 1 84.00 294.00 Tm (TypeScript, JavaScript \(ES6+\), C#, Python, HTML5, CSS3) Tj ET
+BT /F2 8.15 Tf 0.040 0.060 0.120 rg 1 0 0 1 36.00 283.00 Tm (Frontend & State:) Tj ET
+BT /F1 8.15 Tf 0.150 0.200 0.290 rg 1 0 0 1 106.64 283.00 Tm (React.js \(v18/v19\), Next.js \(App Router\), Vite, Redux / Redux Toolkit, Zustand, TanStack Query, TanStack Table,) Tj ET
+BT /F1 8.15 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.00 272.80 Tm (KendoReact, Ant Design, Tailwind CSS, Bootstrap, Recharts, Custom Hooks & HOCs) Tj ET
+BT /F2 8.15 Tf 0.040 0.060 0.120 rg 1 0 0 1 36.00 261.80 Tm (Backend, APIs & DB:) Tj ET
+BT /F1 8.15 Tf 0.150 0.200 0.290 rg 1 0 0 1 119.78 261.80 Tm (.NET Web API, ASP.NET, Node.js, Fastify, SQL Server, PostgreSQL, Supabase \(RLS\), GraphQL, REST, SOAP,) Tj ET
+BT /F1 8.15 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.00 251.60 Tm (Background Workers / node-cron, Zod, SheetJS) Tj ET
+BT /F2 8.15 Tf 0.040 0.060 0.120 rg 1 0 0 1 36.00 240.60 Tm (Auth, Mobile & Integrations:) Tj ET
+BT /F1 8.15 Tf 0.150 0.200 0.290 rg 1 0 0 1 146.94 240.60 Tm (App-Wide RBAC, Google OAuth 2.0, Firebase Auth \(Client & Admin SDKs\), Stripe, Shopify GraphQL,) Tj ET
+BT /F1 8.15 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.00 230.40 Tm (WooCommerce, Segment CDP, Kotlin / Swift / OpenCV / ML Kit \(Angolaid\)) Tj ET
+BT /F2 8.15 Tf 0.040 0.060 0.120 rg 1 0 0 1 36.00 219.40 Tm (Workflow & AI Tools:) Tj ET
+BT /F1 8.15 Tf 0.150 0.200 0.290 rg 1 0 0 1 120.22 219.40 Tm (Git / GitHub, Jenkins, Jira, Postman, Figma, Cursor, Google Antigravity, Code Reviews, Ticket Grooming, Virtualization &) Tj ET
+BT /F1 8.15 Tf 0.150 0.200 0.290 rg 1 0 0 1 36.00 209.20 Tm (Memoization) Tj ET
+BT /F2 8.80 Tf 0.110 0.310 0.850 rg 1 0 0 1 36.00 192.70 Tm (EDUCATION) Tj ET
+q 0.70 w 0.760 0.830 0.920 RG 36.00 189.90 m 559.28 189.90 l S Q
+BT /F2 9.20 Tf 0.040 0.060 0.120 rg 1 0 0 1 36.00 180.50 Tm (B.E. in Computer Engineering) Tj ET
+BT /F1 8.20 Tf 0.320 0.380 0.480 rg 1 0 0 1 485.44 180.50 Tm (Apr 2018 - Apr 2022) Tj ET
+BT /F3 8.20 Tf 0.280 0.340 0.440 rg 1 0 0 1 36.00 169.90 Tm (Government Engineering College, Rajkot - Gujarat, India) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000425 00000 n 
+0000012273 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+12425
+%%EOF

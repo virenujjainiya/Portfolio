@@ -31,18 +31,18 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-slate-950/75 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl bg-white dark:bg-[#0d1224] border border-[#e2e8f4] dark:border-[#1e2947] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-4xl bg-white dark:bg-[#0d1224] border border-[#e2e8f4] dark:border-[#1e2947] rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 sm:px-7 py-4 sm:py-5 border-b border-[#e2e8f4] dark:border-[#1e2947] bg-slate-50/90 dark:bg-[#0a0f20] flex items-start justify-between gap-4">
-          <div className="flex items-start gap-3.5 min-w-0">
-            <ProjectLogo projectId={project.id} size="lg" />
+        <div className="px-4 sm:px-7 py-4 sm:py-5 border-b border-[#e2e8f4] dark:border-[#1e2947] bg-slate-50/90 dark:bg-[#0a0f20] flex items-start justify-between gap-3 sm:gap-4">
+          <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
+            <ProjectLogo projectId={project.id} size="md" />
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 <span className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400 font-bold">
                   <Building2 size={12} /> {project.company}
                 </span>
@@ -51,7 +51,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                   <Calendar size={12} /> {project.period}
                 </span>
               </div>
-              <h3 className="text-lg sm:text-2xl font-extrabold text-[#0a0f1f] dark:text-white mt-0.5 truncate">
+              <h3 className="text-lg sm:text-2xl font-extrabold text-[#0a0f1f] dark:text-white mt-0.5 leading-tight">
                 {project.name}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 flex items-center gap-1.5 mt-0.5 font-medium">
@@ -84,9 +84,20 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
           </div>
         </div>
 
-        <div className="p-5 sm:p-7 overflow-y-auto custom-scrollbar space-y-6">
+        <div className="p-4 sm:p-7 overflow-y-auto custom-scrollbar space-y-5 sm:space-y-6">
           <div className="space-y-4">
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noreferrer"
+                className="sm:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-xs"
+              >
+                <span>Visit {project.linkLabel || 'Site'}</span>
+                <ExternalLink size={12} />
+              </a>
+            )}
+            <p className="font-editorial text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               {project.description}
             </p>
 
@@ -138,7 +149,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                       {group.items.map((item, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
+                          className="flex items-start gap-2 font-editorial text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
                         >
                           <CheckCircle2 size={14} className="text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                           <span>{item}</span>
@@ -151,7 +162,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
             ) : (
               <div className="space-y-2">
                 {project.highlights.map((h, i) => (
-                  <div key={i} className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <div key={i} className="flex items-start gap-2.5 font-editorial text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     <CheckCircle2 size={15} className="text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                     <span>{h}</span>
                   </div>

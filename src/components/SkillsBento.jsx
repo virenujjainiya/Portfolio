@@ -28,8 +28,8 @@ export default function SkillsBento() {
   };
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-2 border-b border-slate-200/70 dark:border-slate-800/70">
+    <div className="space-y-6">
+      <div className="space-y-4 pb-3 border-b border-slate-200/80 dark:border-[#1f2c4d]">
         <div>
           <span className="text-xs font-mono text-blue-600 dark:text-blue-400 font-medium block mb-1">
             04 / Technical Stack
@@ -37,19 +37,19 @@ export default function SkillsBento() {
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0a0f1f] dark:text-white">
             Core Skills
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="font-editorial text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-1">
             Tools and frameworks used in production across frontend, backend, and mobile.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-3 text-xs font-mono pb-1">
+        <div className="flex flex-wrap gap-1.5 text-xs font-mono">
           <button
             type="button"
             onClick={() => setActiveCat('all')}
-            className={`pb-1 transition-colors border-b-2 ${
+            className={`px-2.5 py-1 rounded-lg border transition-colors ${
               activeCat === 'all'
-                ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 font-bold'
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-white'
+                ? 'border-blue-500/60 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-semibold'
+                : 'border-slate-200/80 dark:border-[#1f2c4d] text-slate-500 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-white'
             }`}
           >
             All
@@ -59,10 +59,10 @@ export default function SkillsBento() {
               key={cat}
               type="button"
               onClick={() => setActiveCat(cat)}
-              className={`pb-1 transition-colors border-b-2 whitespace-nowrap ${
+              className={`px-2.5 py-1 rounded-lg border transition-colors whitespace-nowrap ${
                 activeCat === cat
-                  ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 font-bold'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-white'
+                  ? 'border-blue-500/60 bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-semibold'
+                  : 'border-slate-200/80 dark:border-[#1f2c4d] text-slate-500 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-white'
               }`}
             >
               {CATEGORY_META[cat]?.label || cat}
@@ -80,9 +80,9 @@ export default function SkillsBento() {
           return (
             <div
               key={category}
-              className="surface-static rounded-xl p-4 space-y-3"
+              className="surface-static rounded-xl p-4 sm:p-5 flex flex-col gap-3"
             >
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200/75 dark:border-[#1e2947]">
+              <div className="flex items-center justify-between pb-2.5 border-b border-slate-200/80 dark:border-[#1f2c4d]">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#0a0f1f] dark:text-slate-100">
                   <Icon size={14} className="text-blue-600 dark:text-blue-400" />
                   <span>{meta.label}</span>
@@ -94,7 +94,7 @@ export default function SkillsBento() {
                 {items.map((skill, idx) => (
                   <span
                     key={skill + idx}
-                    className="px-2 py-0.5 rounded border border-slate-200/75 dark:border-[#1e2947] bg-slate-50/70 dark:bg-slate-900/50 text-[11px] font-mono text-slate-600 dark:text-slate-300 flex items-center gap-1"
+                    className="px-2 py-0.5 rounded border border-slate-200/85 dark:border-[#1f2c4d] bg-white/70 dark:bg-slate-900/55 text-[11px] font-mono text-slate-700 dark:text-slate-200 flex items-center gap-1"
                   >
                     <span>{skill}</span>
                     {isEditing && (

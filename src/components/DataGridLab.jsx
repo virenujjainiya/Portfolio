@@ -77,35 +77,35 @@ export default function DataGridLab() {
   const offsetY = startIndex * ROW_HEIGHT;
 
   return (
-    <div className="bento-card rounded-2xl p-5 sm:p-6 flex flex-col space-y-4">
+    <div className="bento-card rounded-2xl p-4 sm:p-6 flex flex-col space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e2e8f4] dark:border-[#1e2947]">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/25">
+        <div className="flex items-start sm:items-center gap-2.5">
+          <div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/25 shrink-0">
             <Table size={18} />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-bold text-sm sm:text-base text-[#0a0f1f] dark:text-slate-100">
-                10,000-Row Virtualized Grid & Multi-Row Sync Hook
+                10,000-Row Virtualized Grid &amp; Multi-Row Sync Hook
               </h3>
               <span className="text-[10px] font-mono text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 px-2 py-0.5 rounded-full font-bold">
                 6k → 2k LOC Modular Pattern
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Separating filters, search, virtualized grid & per-row Play/Pause background sync concurrency.
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Separating filters, search, virtualized grid &amp; per-row Play/Pause background sync concurrency.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">
           <Cpu size={14} className="text-blue-600 dark:text-blue-400" />
           <span>10,000 Records • Memoized Windowing</span>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="relative flex-1 min-w-[200px]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="relative flex-1 min-w-0">
           <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
           <input
             id="datagrid-search"
@@ -115,17 +115,17 @@ export default function DataGridLab() {
             placeholder="Search 10,000 orders (e.g., Shopify, ORD-100025)..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-slate-50 dark:bg-slate-900/80 border border-[#e2e8f4] dark:border-[#1e2947] rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#0a0f1f] dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-blue-500 font-mono"
+            className="w-full bg-slate-50 dark:bg-slate-900/80 border border-[#e2e8f4] dark:border-[#1e2947] rounded-xl pl-8 pr-3 py-2 text-xs text-[#0a0f1f] dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-blue-500 font-mono"
           />
         </div>
 
-        <div className="flex items-center gap-1.5 text-xs font-mono">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono">
           {['ALL', 'PROCESSED', 'SETTLED', 'SYNCED'].map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => setSelectedStatus(st)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+              className={`px-2.5 py-1.5 sm:py-1 rounded-lg text-[11px] font-semibold transition-all ${
                 selectedStatus === st
                   ? 'bg-blue-600 text-white shadow-xs'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-slate-200 border border-slate-200 dark:border-slate-700'
@@ -137,7 +137,8 @@ export default function DataGridLab() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#e2e8f4] dark:border-[#1e2947] bg-white dark:bg-[#060812] overflow-hidden shadow-xs">
+      <div className="rounded-xl border border-[#e2e8f4] dark:border-[#1e2947] bg-white dark:bg-[#060812] overflow-x-auto custom-scrollbar shadow-xs">
+        <div className="min-w-[540px]">
         <div className="grid grid-cols-12 px-4 py-2.5 bg-slate-50 dark:bg-slate-900/80 border-b border-[#e2e8f4] dark:border-[#1e2947] text-[11px] font-mono text-slate-600 dark:text-slate-400 select-none">
           <div
             onClick={() => handleSort('id')}
@@ -214,6 +215,7 @@ export default function DataGridLab() {
               })}
             </div>
           </div>
+        </div>
         </div>
       </div>
 

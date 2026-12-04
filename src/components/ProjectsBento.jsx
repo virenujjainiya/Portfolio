@@ -63,11 +63,13 @@ function SyncwareSchematic() {
           </div>
         </button>
 
-        {/* Branching hairline connector */}
-        <div className="flex items-center justify-around h-3 px-10" aria-hidden="true">
-          <div className="w-px h-full bg-[#cbd5e1] dark:bg-[#1e2947]" />
-          <div className="flex-1 h-px bg-[#cbd5e1] dark:bg-[#1e2947] -mt-3" />
-          <div className="w-px h-full bg-[#cbd5e1] dark:bg-[#1e2947]" />
+        {/* Branching hairline connector with node dots */}
+        <div className="relative flex items-center justify-around h-3 px-12" aria-hidden="true">
+          <div className="w-px h-full bg-[#cbd5e1] dark:bg-[#2a385c]" />
+          <div className="flex-1 h-px bg-[#cbd5e1] dark:bg-[#2a385c] -mt-3 relative">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-500/70 absolute left-1/2 -top-[2.5px] -translate-x-1/2" />
+          </div>
+          <div className="w-px h-full bg-[#cbd5e1] dark:bg-[#2a385c]" />
         </div>
 
         <div className="grid grid-cols-2 gap-2">
@@ -122,8 +124,8 @@ function SyncwareSchematic() {
       </div>
 
       {/* Live readout of hovered/selected node */}
-      <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed pt-2 border-t border-[#d8e1f0]/80 dark:border-[#1e2947]">
-        <span className="font-mono font-semibold text-blue-600 dark:text-blue-400 mr-1.5">
+      <p className="font-editorial text-[11.5px] text-slate-600 dark:text-slate-300 leading-relaxed pt-2 border-t border-[#d8e1f0]/80 dark:border-[#1e2947]">
+        <span className="font-mono text-[11px] font-semibold text-blue-600 dark:text-blue-400 mr-1.5">
           {activeNode.title}:
         </span>
         {activeNode.detail}
@@ -154,25 +156,25 @@ export default function ProjectsBento({ onSelectProject }) {
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0a0f1f] dark:text-white">
             Featured Projects
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xl">
+          <p className="font-editorial text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xl leading-relaxed">
             Production systems architected and shipped end-to-end. Open any project for interactive UI previews and full work breakdowns.
           </p>
         </div>
 
-        <div className="flex items-center gap-4 text-xs font-mono self-start sm:self-auto pb-1">
+        <div className="grid grid-cols-3 sm:flex sm:items-center gap-2 sm:gap-4 text-xs font-mono w-full sm:w-auto pb-1">
           {[
             { id: 'all', label: `All (${projects.length})` },
             { id: 'enterprise', label: `Enterprise (${enterpriseCount})` },
-            { id: 'product', label: `Live Apps (${productCount})` }
+            { id: 'product', label: `Live (${productCount})` }
           ].map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`pb-1 transition-colors whitespace-nowrap border-b-2 ${
+              className={`py-2 sm:py-0 sm:pb-1 rounded-lg sm:rounded-none border sm:border-0 sm:border-b-2 text-center transition-colors whitespace-nowrap ${
                 filter === tab.id
-                  ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 font-bold'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-white'
+                  ? 'border-blue-500/60 bg-blue-50/80 dark:bg-blue-500/15 sm:bg-transparent sm:border-blue-600 dark:sm:border-blue-400 text-blue-700 dark:text-blue-300 sm:text-blue-600 sm:dark:text-blue-400 font-bold'
+                  : 'border-slate-200/80 dark:border-[#1f2c4d] sm:border-transparent text-slate-500 dark:text-slate-400 hover:text-[#0a0f1f] dark:hover:text-white'
               }`}
             >
               {tab.label}
@@ -181,7 +183,7 @@ export default function ProjectsBento({ onSelectProject }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
         {filteredProjects.map((project, idx) => {
           const isFeatured = project.id === 'syncware';
           const visibleHighlights = isFeatured
@@ -196,33 +198,31 @@ export default function ProjectsBento({ onSelectProject }) {
           return (
             <article
               key={project.id}
-              className={`bento-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5 group relative ${
+              className={`bento-card rounded-2xl p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5 group relative ${
                 isFeatured ? 'md:col-span-2' : ''
               }`}
             >
-              <div className={isFeatured ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-start' : 'space-y-4'}>
-                <div className={isFeatured ? 'lg:col-span-7 space-y-4' : 'space-y-4'}>
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-3.5 min-w-0">
+              <div className={isFeatured ? 'grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start' : 'space-y-3.5 sm:space-y-4'}>
+                <div className={isFeatured ? 'lg:col-span-7 space-y-3.5 sm:space-y-4' : 'space-y-3.5 sm:space-y-4'}>
+                  <div className="flex items-start justify-between gap-2.5 sm:gap-4">
+                    <div className="flex items-start gap-3 min-w-0">
                       <ProjectLogo projectId={project.id} size={isFeatured ? 'lg' : 'md'} />
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-500">
-                          <span className="text-blue-600 dark:text-blue-400 font-semibold">
+                        <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-400 dark:text-slate-500 min-w-0">
+                          <span className="text-blue-600 dark:text-blue-400 font-semibold shrink-0">
                             [0{idx + 1}]
                           </span>
-                          <span>·</span>
+                          <span className="shrink-0">·</span>
                           <span className="truncate">{project.company}</span>
-                          <span>·</span>
-                          <span>{project.period}</span>
                         </div>
-                        <h3 className="text-lg sm:text-xl font-extrabold text-[#0a0f1f] dark:text-white mt-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        <h3 className="text-[17px] sm:text-xl font-extrabold text-[#0a0f1f] dark:text-white mt-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                           <EditableText
                             value={project.name}
                             onSave={(val) => updateProject(project.id, 'name', val)}
                           />
                         </h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                          {project.role}
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                          {project.role} · <span className="font-mono text-[11px] whitespace-nowrap">{project.period}</span>
                         </p>
                       </div>
                     </div>
@@ -232,25 +232,25 @@ export default function ProjectsBento({ onSelectProject }) {
                         href={project.link}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-blue-600 dark:text-blue-400 hover:underline shrink-0"
+                        className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md border border-blue-200/80 dark:border-blue-500/30 bg-blue-50/70 dark:bg-blue-500/10 text-[11px] sm:text-xs font-mono font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-100/80 transition-colors shrink-0"
                       >
                         <span>{project.linkLabel || 'Live'}</span>
-                        <ExternalLink size={12} />
+                        <ExternalLink size={11} />
                       </a>
                     ) : (
-                      <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 shrink-0 hidden sm:inline">
+                      <span className="text-[10px] sm:text-[11px] font-mono px-2 py-0.5 rounded border border-slate-200/80 dark:border-[#1e2947] bg-slate-50/80 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 shrink-0">
                         {project.statusLabel}
                       </span>
                     )}
                   </div>
 
                   {inlineMetrics && (
-                    <p className="text-[11px] sm:text-xs font-mono text-slate-500 dark:text-slate-400 py-2 border-y border-slate-200/75 dark:border-[#1e2947]/80">
+                    <p className="text-[11px] sm:text-xs font-mono font-medium text-slate-700 dark:text-slate-300 py-2 border-y border-slate-200/80 dark:border-[#1e2947]/80">
                       {inlineMetrics}
                     </p>
                   )}
 
-                  <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <div className="font-editorial text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
                     <EditableText
                       value={project.description}
                       onSave={(val) => updateProject(project.id, 'description', val)}
@@ -263,7 +263,7 @@ export default function ProjectsBento({ onSelectProject }) {
                     {visibleHighlights.map((h, i) => (
                       <li
                         key={i}
-                        className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
+                        className="flex items-start gap-2 font-editorial text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed"
                       >
                         <span className="text-blue-600 dark:text-blue-400 font-bold select-none mt-0.5">
                           ›
@@ -288,8 +288,8 @@ export default function ProjectsBento({ onSelectProject }) {
                 )}
               </div>
 
-              <div className="pt-4 border-t border-slate-200/70 dark:border-[#1e2947] flex flex-wrap items-center justify-between gap-3">
-                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <div className="pt-3.5 sm:pt-4 border-t border-slate-200/70 dark:border-[#1e2947] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 leading-relaxed">
                   {visibleTech.join(' · ')}
                   {remainingTech > 0 ? ` · +${remainingTech} more` : ''}
                 </p>
@@ -298,7 +298,7 @@ export default function ProjectsBento({ onSelectProject }) {
                   type="button"
                   data-cursor-label="Preview ↗"
                   onClick={() => onSelectProject && onSelectProject(project)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors shrink-0 ml-auto"
+                  className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-end gap-1.5 px-3.5 py-2.5 sm:p-0 rounded-xl sm:rounded-none border border-blue-200/80 dark:border-blue-500/30 sm:border-0 bg-blue-50/70 dark:bg-blue-500/10 sm:bg-transparent text-xs font-semibold text-blue-700 dark:text-blue-300 sm:text-blue-600 sm:dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 transition-colors shrink-0 sm:ml-auto"
                 >
                   <span>Preview &amp; Work Breakdown</span>
                   <ArrowUpRight size={14} />

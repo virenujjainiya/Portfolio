@@ -109,7 +109,7 @@ function PortfolioContent() {
         activeSection={activeSection}
       />
 
-      <main className="max-w-5xl mx-auto px-5 sm:px-8 sm:border-x border-[#dce5f2]/80 dark:border-[#1a2442]/80 space-y-20 sm:space-y-28 relative z-10 pb-24">
+      <main className="max-w-5xl mx-auto px-4 sm:px-8 space-y-14 sm:space-y-24 relative z-10 pb-20 sm:pb-24">
         <Hero
           onNavigate={handleNavigate}
           onOpenRecruiterModal={() => setIsRecruiterOpen(true)}
